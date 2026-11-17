@@ -1,0 +1,75 @@
+# ============================================================================
+# DRITA JULE SMP - Docker Compose (Minecraft 26.3 Fabric)
+# Fungerer identisk på Oracle Cloud Always Free (ARM64) og Hetzner Cloud (x86/ARM)
+# ============================================================================
+
+services:
+  mc:
+    image: itzg/minecraft-server:java21
+    container_name: drita-jule-smp
+    restart: unless-stopped
+    tty: true
+    stdin_open: true
+    ports:
+      - "25565:25565/tcp"   # Minecraft Java Server
+      - "24454:24454/udp"   # Simple Voice Chat (Proximity Voice)
+    environment:
+      EULA: "TRUE"
+      TYPE: "FABRIC"
+      VERSION: "26.3"
+      FABRIC_LOADER_VERSION: "0.20.1"
+
+      # --- Ytelse & RAM (Juster MEMORY i .env ved behov, standard 12G) ---
+      MEMORY: "${MC_MEMORY:-12G}"
+      USE_AIKAR_FLAGS: "true"
+
+      # --- Modrinth Modpack-installasjon direkte fra dist/.mrpack ---
+      MODRINTH_MODPACK: "/modpacks/Drita-Jule-SMP-1.0.0.mrpack"
+      MODRINTH_DOWNLOAD_DEPENDENCIES: "required"
+
+      # --- Server-innstillinger for Drita Jule SMP ---
+      SERVER_NAME: "Drita Jule SMP"
+      MOTD: "\u00a7b\u2744 \u00a7lDRITA JULE SMP \u00a7r\u00a7b\u2744\n\u00a7fVelkommen til julens koseligste server!"
+      DIFFICULTY: "normal"
+      MODE: "survival"
+      MAX_PLAYERS: "12"
+      VIEW_DISTANCE: "12"
+      SIMULATION_DISTANCE: "10"
+      SPAWN_PROTECTION: "0"
+      ALLOW_FLIGHT: "true"
+      ONLINE_MODE: "true"
+
+      # --- Whitelist & Admin (Legg til brukernavn i .env!) ---
+      ENABLE_WHITELIST: "true"
+      ENFORCE_WHITELIST: "true"
+      WHITELIST: "${MC_WHITELIST:-}"
+      OPS: "${MC_OPS:-}"
+
+      # --- RCON (Brukes av backup-containeren for sikker lagring) ---
+      ENABLE_RCON: "true"
+      RCON_PASSWORD: "${RCON_PASSWORD:-dritajulesmp2026}"
+      RCON_PORT: "25575"
+      TZ: "Europe/Oslo"
+    volumes:
+      - ./data:/data
+      - ../dist:/modpacks:ro
+
+  backups:
+    image: itzg/mc-backup
+    container_name: drita-jule-backups
+    restart: unless-stopped
+    depends_on:
+      - mc
+    environment:
+      BACKUP_NAME: "drita-jule-smp"
+      BACKUP_INTERVAL: "24h"
+      INITIAL_DELAY: "10m"
+      PRUNE_BACKUPS_DAYS: "7"
+      RCON_HOST: "mc"
+      RCON_PORT: "25575"
+      RCON_PASSWORD: "${RCON_PASSWORD:-dritajulesmp2026}"
+      PAUSE_IF_NO_PLAYERS: "true"
+      TZ: "Europe/Oslo"
+    volumes:
+      - ./data:/data:ro
+      - ./backups:/backups

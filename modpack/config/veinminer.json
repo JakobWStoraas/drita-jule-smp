@@ -1,0 +1,13 @@
+{
+  "cooldown": 0,
+  "mustSneak": false,
+  "activateByKey": true,
+  "keybind": "key.keyboard.grave.accent",
+  "maxBlocks": 64,
+  "searchRadius": 2,
+  "damageTool": true,
+  "damageMultiplier": 1,
+  "addExhaustion": true,
+  "exhaustionMultiplier": 0.5,
+  "collectDropsAtSource": true
+}

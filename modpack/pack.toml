@@ -1,0 +1,14 @@
+name = "Drita Jule SMP"
+author = "Jakob & Venner"
+version = "1.0.0"
+description = "Koselig Jule-SMP med evig vinter (unntatt ørken/savanne), juledekor, Tectonic-fjell og QoL for Minecraft 26.3"
+pack-format = "packwiz:1.1.0"
+
+[index]
+file = "index.toml"
+hash-format = "sha256"
+hash = "b211764a55b5516814201af5592fdf14af4cf1efbb84fd073230cb747f341fb1"
+
+[versions]
+fabric = "0.20.1"
+minecraft = "26.3"

@@ -1,0 +1,14 @@
+# macOS & Windows
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Server runtime data & backups (aldri sjekk inn verden eller RCON-passord i Git!)
+server/data/
+server/backups/
+server/.env
+
+# Midlertidige filer
+*.log
+*.tmp
+__pycache__/
