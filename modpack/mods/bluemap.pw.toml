@@ -1,0 +1,15 @@
+name = "BlueMap"
+filename = "bluemap-5.30-fabric.jar"
+side = "server"
+
+[download]
+url = "https://cdn.modrinth.com/data/swbUV1cr/versions/a0AceKdM/bluemap-5.30-fabric.jar"
+hash-format = "sha512"
+hash = "f50dfd146e5ee74300cf3170ab6868e407cdcbe6804ca499680e749a966e34fe859e90f72e49efd8549c9dcb632df8506380e3746d5a00cfabd0c06a12e5271e"
+sha1 = "f7895f869ac9bc2a8ffa943a8d0b817deb65dc31"
+size = 7155795
+
+[update]
+[update.modrinth]
+mod-id = "swbUV1cr"
+version = "a0AceKdM"

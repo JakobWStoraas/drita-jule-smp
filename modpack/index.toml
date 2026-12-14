@@ -9,6 +9,10 @@ file = "config/bettergrass.json"
 hash = "8aaf74864043e08741cc3c60f3ffe0d9aaf1fe757f111bb41064fb580d25bdf1"
 
 [[files]]
+file = "config/bluemap/core.conf"
+hash = "46ca6577740397f34c62548d3b60591ad188187a5d0dfd715e9f077d5457a201"
+
+[[files]]
 file = "config/cwb.json"
 hash = "54be6316220b47d38e6cfcc4cc24da98e635fbe3ac9127bd30281ce7fa8cb686"
 
@@ -123,6 +127,11 @@ metafile = true
 [[files]]
 file = "mods/bettergrassify.pw.toml"
 hash = "2cdac3f5c0a7a3fa82686555974c5712c0c00193df974e0b3cc3ca45a210420f"
+metafile = true
+
+[[files]]
+file = "mods/bluemap.pw.toml"
+hash = "643a4a73f368f026f62480ae6cd1c05a804e344852790294c3c035a109e985db"
 metafile = true
 
 [[files]]
@@ -295,6 +304,11 @@ hash = "d8c2316fe00441a2d7f1d7b77edf0ec6a34051b8c00c9c07cf39528f53ee59b9"
 metafile = true
 
 [[files]]
+file = "mods/ledger.pw.toml"
+hash = "0621bb88452b41c774af4b4ec7eb61e4330a3dcdc87842ea24218c2f6684dbbf"
+metafile = true
+
+[[files]]
 file = "mods/lithium.pw.toml"
 hash = "b3023e031b9d4a71268aa673d974f0fda99b11c9440e4d1700bcc387335f77d4"
 metafile = true
@@ -365,8 +379,18 @@ hash = "fc538fb6b85cbb488991aada1f6201dee8c3b72628deabde2ad63dbc8e9330f4"
 metafile = true
 
 [[files]]
+file = "mods/open-parties-and-claims.pw.toml"
+hash = "cabed805c9c5ba52cfc3d16e93873dba2a24e11dcf329be15b96a386dd988865"
+metafile = true
+
+[[files]]
 file = "mods/optigui.pw.toml"
 hash = "f2b13c784db506313eea28085958390767a11a35f7fbac28ec1a6314ccd03830"
+metafile = true
+
+[[files]]
+file = "mods/otterlib.pw.toml"
+hash = "8304f8790bf456414230288f58f56c335e7f38e80d3401ab7b61bc2626d44b91"
 metafile = true
 
 [[files]]
@@ -430,6 +454,16 @@ hash = "2afe79914893e2dd786e2303d4d3d1796235d05f2df89564c3d3aaebe41f5804"
 metafile = true
 
 [[files]]
+file = "mods/sit.pw.toml"
+hash = "04cea2aaa04f0ec0fe0821c17d43d5616a7499f76c0f79685e8ab2862a910b5a"
+metafile = true
+
+[[files]]
+file = "mods/sleep.pw.toml"
+hash = "c2121e8a0e199b433b8fbd05eead0ce98255f27ad52a68c9c8ea26fe0ceafe4f"
+metafile = true
+
+[[files]]
 file = "mods/sodium-extra.pw.toml"
 hash = "5c1642717c19b45be50fe3ee0735bf50a97cae49f976239bc27d6964d00ca535"
 metafile = true
@@ -445,8 +479,18 @@ hash = "c98d3c815966bc09d058f594e40f269ad6a25efbf0abdcf6f54d753504d30f4a"
 metafile = true
 
 [[files]]
+file = "mods/spark.pw.toml"
+hash = "a6669160fbdb10591e968e1de238db7a780cdb72a4f0f2dbcb5ee4e559d01d4c"
+metafile = true
+
+[[files]]
 file = "mods/storage-delight.pw.toml"
 hash = "029e1fdb62bc1a5e9c79fbffd6547c37d244821e61eb13dd6592e61342ccca37"
+metafile = true
+
+[[files]]
+file = "mods/styled-player-list.pw.toml"
+hash = "d5c165f73e28f584926c45db50e5349934d8d0e412ccbc7948f13f1adb8125ce"
 metafile = true
 
 [[files]]

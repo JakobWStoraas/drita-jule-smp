@@ -1,0 +1,15 @@
+name = "Open Parties and Claims"
+filename = "open-parties-and-claims-fabric-26.3-0.34.1.jar"
+side = "server"
+
+[download]
+url = "https://cdn.modrinth.com/data/gF3BGWvG/versions/UWjYzO61/open-parties-and-claims-fabric-26.3-0.34.1.jar"
+hash-format = "sha512"
+hash = "8596948d59deab31161bbdc7ee40be63c1e020f37b5dbcdb916d88574d69485127e9b15d3371358469720c1d08b4ecea33e1ff6de7f97d4348e94e0df938f304"
+sha1 = "20bca7b7fd5220cc36d73c051c3f9bb52536323f"
+size = 2122624
+
+[update]
+[update.modrinth]
+mod-id = "gF3BGWvG"
+version = "UWjYzO61"

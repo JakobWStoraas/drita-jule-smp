@@ -39,9 +39,9 @@ services:
       ALLOW_FLIGHT: "true"
       ONLINE_MODE: "true"
 
-      # --- Whitelist & Admin (Legg til brukernavn i .env!) ---
-      ENABLE_WHITELIST: "true"
-      ENFORCE_WHITELIST: "true"
+      # --- Whitelist & Admin (Whitelist AV - beskyttet med Ledger & Claims) ---
+      ENABLE_WHITELIST: "false"
+      ENFORCE_WHITELIST: "false"
       WHITELIST: "${MC_WHITELIST:-}"
       OPS: "${MC_OPS:-}"
 

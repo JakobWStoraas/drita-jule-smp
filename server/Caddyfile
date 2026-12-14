@@ -1,10 +1,19 @@
 # ============================================================================
-# Caddy Reverse Proxy for Drita Jule SMP Nettside
+# Caddy Reverse Proxy for Drita Jule SMP Nettside & BlueMap 3D-kart
 # - Når SITE_DOMAIN=mc.drita.no i server/.env: automatisk Let's Encrypt HTTPS!
 # - Når SITE_DOMAIN=:80 (standard uten domene): vanlig HTTP rett på server-IP.
+# - BlueMap 3D-kart er tilgjengelig på /map/
 # ============================================================================
 
 {$SITE_DOMAIN::80} {
 	encode zstd gzip
-	reverse_proxy web:8080
+
+	redir /map /map/ 308
+	handle_path /map/* {
+		reverse_proxy mc:8100
+	}
+
+	handle {
+		reverse_proxy web:8080
+	}
 }
