@@ -381,7 +381,7 @@ metafile = true
 
 [[files]]
 file = "mods/open-parties-and-claims.pw.toml"
-hash = "cabed805c9c5ba52cfc3d16e93873dba2a24e11dcf329be15b96a386dd988865"
+hash = "fe3e618ad857edcee1ed64871ab69491fd6a9ee7b295e4b1627a70e4e0c6e801"
 metafile = true
 
 [[files]]
