@@ -10,7 +10,7 @@ hash = "8aaf74864043e08741cc3c60f3ffe0d9aaf1fe757f111bb41064fb580d25bdf1"
 
 [[files]]
 file = "config/bluemap/core.conf"
-hash = "46ca6577740397f34c62548d3b60591ad188187a5d0dfd715e9f077d5457a201"
+hash = "95618b1f75e564b9506241e55d2653f06f9b1670c00c92e283b9108d02c3cdb0"
 
 [[files]]
 file = "config/cwb.json"

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Drita Jule SMP - Lokalt Admin Dashboard (kjører kun på 127.0.0.1)
-Styrer Minecraft-serveren, backups, Chunky, BlueMap og RCON over din lokale SSH-nøkkel.
+Styrer Minecraft-serveren, backups, Chunky, BlueMap, spark og RCON over din lokale SSH-nøkkel.
 Ingen eksterne Python-pakker kreves.
 """
 import json
@@ -47,19 +47,23 @@ def load_config() -> dict:
 CFG = load_config()
 
 
-def run_ssh(remote_cmd: str, timeout: int = 30) -> dict:
+def run_ssh(remote_cmd: str, timeout: int = 25) -> dict:
     cmd = [
         "ssh",
+        "-n",
         "-i", CFG["key_path"],
         "-o", "BatchMode=yes",
         "-o", "StrictHostKeyChecking=accept-new",
         "-o", "ConnectTimeout=8",
+        "-o", "ServerAliveInterval=5",
+        "-o", "ServerAliveCountMax=2",
         f"{CFG['user']}@{CFG['host']}",
         remote_cmd,
     ]
     try:
         proc = subprocess.run(
             cmd,
+            stdin=subprocess.DEVNULL,
             capture_output=True,
             text=True,
             encoding="utf-8",
@@ -84,10 +88,35 @@ def run_rcon(mc_command: str, timeout: int = 20) -> dict:
     if not cleaned:
         return {"ok": False, "code": 1, "stdout": "", "stderr": "Tom kommando"}
     quoted = shlex.quote(cleaned)
+
+    # Async-kommandoer (spark, bluemap) svarer ofte etter RCON har lukket eller kun til server-konsollen.
+    first_word = cleaned.split()[0].lower()
+    if first_word in ("spark", "bluemap"):
+        # Kjør via mc-send-to-console hvis pipe er aktiv, ellers rcon-cli, og les ferske logglinjer!
+        remote = (
+            "BEFORE=$(sudo docker logs drita-jule-smp 2>&1 | wc -l); "
+            f"(sudo docker exec drita-jule-smp mc-send-to-console {quoted} 2>/dev/null "
+            f"|| sudo docker exec drita-jule-smp rcon-cli {quoted}); "
+            "sleep 1.2; "
+            "AFTER=$(sudo docker logs drita-jule-smp 2>&1 | wc -l); "
+            "DIFF=$((AFTER - BEFORE)); "
+            "if [ \"$DIFF\" -gt 0 ]; then sudo docker logs --tail \"$DIFF\" drita-jule-smp 2>&1; fi"
+        )
+        res = run_ssh(remote, timeout=timeout)
+        # Filtrer vekk RCON connect/disconnect-støy fra svaret
+        if res["stdout"]:
+            lines = [
+                ln for ln in res["stdout"].splitlines()
+                if "Thread RCON Client" not in ln and "RCON Listener" not in ln
+            ]
+            res["stdout"] = "\n".join(lines).strip()
+        return res
+
     return run_ssh(f"sudo docker exec drita-jule-smp rcon-cli {quoted}", timeout=timeout)
 
 
 def get_overview() -> dict:
+    # Bruker mc-monitor status (ren Minecraft-ping) i stedet for RCON -> NULL RCON-spam i serverloggen!
     script = (
         "echo '===PS===' && "
         "sudo docker ps -a --format '{{.Names}}|{{.Status}}|{{.State}}' && "
@@ -99,8 +128,8 @@ def get_overview() -> dict:
         "free -h | awk '/^Mem:/ {print $3 \" / \" $2}' && "
         "echo '===UPTIME===' && "
         "uptime -p && "
-        "echo '===PLAYERS===' && "
-        "(sudo docker exec drita-jule-smp rcon-cli list 2>/dev/null || echo 'OFFLINE')"
+        "echo '===STATUS===' && "
+        "(sudo docker exec drita-jule-smp mc-monitor status --host localhost --port 25565 --json 2>/dev/null || echo '{}')"
     )
     res = run_ssh(script, timeout=20)
     if not res["ok"] and not res["stdout"]:
@@ -148,14 +177,17 @@ def get_overview() -> dict:
         "perc": disk_raw[4] if len(disk_raw) > 4 else "-",
     }
 
-    players_line = " ".join(sections.get("PLAYERS", [])).strip()
-    mc_players = {"raw": players_line, "online": 0, "max": 12, "names": []}
-    pm = re.search(r"There are (\d+) of a max of (\d+) players online:(.*)", players_line)
-    if pm:
-        mc_players["online"] = int(pm.group(1))
-        mc_players["max"] = int(pm.group(2))
-        names_str = pm.group(3).strip()
-        mc_players["names"] = [n.strip() for n in names_str.split(",") if n.strip()]
+    mc_players = {"online": 0, "max": 12, "names": []}
+    status_raw = "".join(sections.get("STATUS", [])).strip()
+    try:
+        st_json = json.loads(status_raw)
+        pinfo = st_json.get("server_info", {}).get("players", {})
+        mc_players["online"] = int(pinfo.get("online", 0))
+        mc_players["max"] = int(pinfo.get("max", 12))
+        sample = pinfo.get("Sample") or pinfo.get("sample") or []
+        mc_players["names"] = [s.get("name", "") for s in sample if s.get("name")]
+    except Exception:
+        pass
 
     return {
         "ok": True,
@@ -203,7 +235,6 @@ HTML_PAGE = r"""<!DOCTYPE html>
     --green: #3ddc97;
     --red: #ff5c72;
     --gold: #ffd166;
-    --accent: #e63946;
   }
   * { box-sizing: border-box; }
   body {
@@ -252,7 +283,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
   }
   .card h2 {
     margin: 0 0 12px 0; font-size: 14px; text-transform: uppercase; letter-spacing: 0.8px;
-    color: var(--ice); display: flex; align-items: center; justify-content: space-between;
+    color: var(--ice); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
   }
   .stat-val { font-size: 24px; font-weight: 700; margin-bottom: 4px; }
   .stat-sub { font-size: 12px; color: var(--muted); }
@@ -284,8 +315,8 @@ HTML_PAGE = r"""<!DOCTYPE html>
     padding: 12px; font-family: 'Cascadia Code', Consolas, monospace; font-size: 12px;
     line-height: 1.45; white-space: pre-wrap; word-break: break-word; overflow-y: auto;
   }
-  .console-out { height: 185px; color: #cde8ff; margin-bottom: 10px; }
-  .log-box { height: 320px; color: #b9d1ea; }
+  .console-out { height: 210px; color: #cde8ff; margin-bottom: 10px; }
+  .log-box { height: 340px; color: #b9d1ea; }
   .toast {
     position: fixed; bottom: 20px; right: 20px; background: #10243d; border: 1px solid var(--ice);
     color: var(--text); padding: 12px 16px; border-radius: 12px; font-size: 13px; font-weight: 600;
@@ -337,7 +368,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
     <div class="card">
       <h2>Oppetid</h2>
       <div class="stat-val" style="font-size:18px" id="stat-uptime">–</div>
-      <div class="stat-sub" id="stat-sync">Auto-oppdatering hvert 15s</div>
+      <div class="stat-sub" id="stat-sync">Auto-oppdatering hvert 20s</div>
     </div>
   </div>
 
@@ -360,6 +391,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
         <button class="btn" onclick="sendRcon('chunky pause')">⏸️ Pause Chunky</button>
         <button class="btn" onclick="sendRcon('chunky continue')">▶️ Fortsett Chunky</button>
         <button class="btn" onclick="sendRcon('bluemap')">🌍 BlueMap Status</button>
+        <button class="btn" onclick="sendRcon('bluemap reload')">♻️ BlueMap Reload</button>
         <button class="btn" onclick="sendRcon('spark tps')">⚡ Spark TPS</button>
         <button class="btn" onclick="sendRcon('spark health')">🩺 Spark Health</button>
       </div>
@@ -398,7 +430,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
       <h2>Containere & RCON-konsoll</h2>
       <div id="containers-list" style="margin-bottom:14px;">Laster containere...</div>
 
-      <div class="label-sm">RCON-konsoll (svar på kommandoer)</div>
+      <div class="label-sm">Konsoll (svar på kommandoer)</div>
       <div class="console-out" id="console-out">Klar! Skriv en Minecraft-kommando under (uten /), f.eks. "list", "spark tps" eller "ledger status".</div>
       <div class="input-row" style="margin-bottom:0;">
         <input type="text" id="rcon-input" placeholder="Kommando, f.eks: ledger status" onkeydown="handleRconKey(event)" />
@@ -410,16 +442,19 @@ HTML_PAGE = r"""<!DOCTYPE html>
   <div class="card">
     <h2>
       <span>Live Server-logg</span>
-      <span style="display:flex; gap:8px; align-items:center;">
+      <span style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
         <select id="log-container" onchange="refreshLogs()" style="padding:5px 10px; font-size:12px;">
           <option value="drita-jule-smp">drita-jule-smp (Minecraft)</option>
           <option value="drita-jule-backups">drita-jule-backups</option>
           <option value="drita-jule-web">drita-jule-web</option>
           <option value="drita-jule-caddy">drita-jule-caddy</option>
         </select>
-        <input type="text" id="log-filter" placeholder="Filtrer logg..." oninput="renderLogs()" style="width:160px; padding:5px 10px; font-size:12px;" />
+        <input type="text" id="log-filter" placeholder="Filtrer logg..." oninput="renderLogs()" style="width:150px; padding:5px 10px; font-size:12px;" />
         <label style="font-size:12px; color:var(--muted); text-transform:none; letter-spacing:0; display:flex; align-items:center; gap:5px; cursor:pointer;">
-          <input type="checkbox" id="auto-log" checked /> Auto (5s)
+          <input type="checkbox" id="hide-rcon" checked onchange="renderLogs()" /> Skjul RCON-støy
+        </label>
+        <label style="font-size:12px; color:var(--muted); text-transform:none; letter-spacing:0; display:flex; align-items:center; gap:5px; cursor:pointer;">
+          <input type="checkbox" id="auto-log" checked /> Auto (8s)
         </label>
         <button class="btn" style="padding:5px 10px; font-size:12px;" onclick="refreshLogs()">Oppdater</button>
       </span>
@@ -434,6 +469,8 @@ HTML_PAGE = r"""<!DOCTYPE html>
 let rawLogText = "";
 let cmdHistory = [];
 let histIdx = -1;
+let overviewBusy = false;
+let logsBusy = false;
 
 function showToast(msg) {
   const el = document.getElementById("toast");
@@ -461,6 +498,8 @@ async function apiPost(path, body) {
 }
 
 async function refreshOverview() {
+  if (overviewBusy) return;
+  overviewBusy = true;
   try {
     const d = await (await fetch("/api/overview")).json();
     if (!d.ok) {
@@ -468,7 +507,7 @@ async function refreshOverview() {
       return;
     }
     document.getElementById("sub-host").textContent = `Oracle Cloud (${d.host}) • Tilkoblet via lokal SSH-nøkkel`;
-    const baseUrl = d.fallback_url || ("http://" + d.host);
+    const baseUrl = d.site_url || d.fallback_url || ("http://" + d.host);
     document.getElementById("link-site").href = baseUrl + "/";
     document.getElementById("link-map").href = baseUrl + "/map/";
 
@@ -476,6 +515,8 @@ async function refreshOverview() {
     const pList = document.getElementById("stat-player-list");
     if (d.players.names.length) {
       pList.innerHTML = d.players.names.map(n => `<span class="player-chip" onclick="selectPlayer('${n.replace(/'/g, '')}')">${n}</span>`).join("");
+    } else if (d.players.online > 0) {
+      pList.textContent = `${d.players.online} pålogget`;
     } else {
       pList.textContent = "Ingen pålogget akkurat nå";
     }
@@ -503,27 +544,39 @@ async function refreshOverview() {
     }).join("");
   } catch (e) {
     document.getElementById("sub-host").textContent = "Kunne ikke nå lokal dashboard-server";
+  } finally {
+    overviewBusy = false;
   }
 }
 
 async function refreshLogs() {
+  if (logsBusy) return;
+  logsBusy = true;
   const container = document.getElementById("log-container").value;
   try {
-    const d = await (await fetch(`/api/logs?container=${encodeURIComponent(container)}&tail=120`)).json();
+    const d = await (await fetch(`/api/logs?container=${encodeURIComponent(container)}&tail=200`)).json();
     rawLogText = d.stdout || d.stderr || "(tom logg)";
     renderLogs();
-  } catch (e) {}
+  } catch (e) {
+    document.getElementById("log-box").textContent = "Feil ved henting av logg: " + e;
+  } finally {
+    logsBusy = false;
+  }
 }
 
 function renderLogs() {
   const box = document.getElementById("log-box");
   const filter = document.getElementById("log-filter").value.trim().toLowerCase();
-  const wasAtBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 40;
-  if (!filter) {
-    box.textContent = rawLogText;
-  } else {
-    box.textContent = rawLogText.split("\n").filter(l => l.toLowerCase().includes(filter)).join("\n") || "(ingen treff)";
+  const hideRcon = document.getElementById("hide-rcon").checked;
+  const wasAtBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 60;
+  let lines = rawLogText.split("\n");
+  if (hideRcon) {
+    lines = lines.filter(l => !l.includes("Thread RCON Client") && !l.includes("RCON Listener"));
   }
+  if (filter) {
+    lines = lines.filter(l => l.toLowerCase().includes(filter));
+  }
+  box.textContent = lines.join("\n") || "(ingen logglinjer etter filter)";
   if (wasAtBottom) box.scrollTop = box.scrollHeight;
 }
 
@@ -531,6 +584,7 @@ async function sendRcon(cmd) {
   showToast("Kjører: /" + cmd);
   const res = await apiPost("/api/rcon", { command: cmd });
   appendConsole("/" + cmd, res.stdout || res.stderr, !res.ok);
+  setTimeout(refreshLogs, 500);
   if (cmd.startsWith("whitelist") || cmd.startsWith("kick") || cmd.startsWith("ban")) {
     setTimeout(refreshOverview, 800);
   }
@@ -602,8 +656,8 @@ function refreshAll() {
 }
 
 refreshAll();
-setInterval(refreshOverview, 15000);
-setInterval(() => { if (document.getElementById("auto-log").checked) refreshLogs(); }, 5000);
+setInterval(refreshOverview, 20000);
+setInterval(() => { if (document.getElementById("auto-log").checked) refreshLogs(); }, 8000);
 </script>
 </body>
 </html>
@@ -612,7 +666,7 @@ setInterval(() => { if (document.getElementById("auto-log").checked) refreshLogs
 
 class AdminHandler(BaseHTTPRequestHandler):
     def log_message(self, format, *args):
-        return  # Hold konsollen ren
+        return
 
     def _send_json(self, obj: dict, status: int = 200):
         raw = json.dumps(obj, ensure_ascii=False).encode("utf-8")
@@ -653,7 +707,7 @@ class AdminHandler(BaseHTTPRequestHandler):
             if container not in ALLOWED_CONTAINERS:
                 self._send_json({"ok": False, "stderr": "Ugyldig container"}, 400)
                 return
-            tail = min(max(int(qs.get("tail", ["120"])[0]), 20), 500)
+            tail = min(max(int(qs.get("tail", ["200"])[0]), 20), 500)
             res = run_ssh(f"sudo docker logs --tail {tail} {container} 2>&1", timeout=15)
             self._send_json(res)
         else:
@@ -702,7 +756,7 @@ def main():
 
     server = ThreadingHTTPServer(("127.0.0.1", port), AdminHandler)
     print("============================================================")
-    print(f"  Drita Jule SMP - Lokalt Admin Dashboard")
+    print("  Drita Jule SMP - Lokalt Admin Dashboard")
     print(f"  URL: {url}")
     print(f"  Server: {CFG['user']}@{CFG['host']}")
     print("  Lukk dette vinduet for å stoppe dashboardet.")
