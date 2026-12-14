@@ -12,7 +12,7 @@ echo "🎄 Starter oppsett av Drita Jule SMP Server (Minecraft 26.3 Fabric)..."
 if ! command -v docker &> /dev/null; then
     echo "📦 Installerer Docker..."
     sudo apt-get update -y
-    sudo apt-get install -y ca-certificates curl gnupg git ufw iptables-persistent
+    sudo apt-get install -y ca-certificates curl gnupg git
     curl -fsSL https://get.docker.com | sudo sh
     sudo usermod -aG docker "$USER" || true
 fi
