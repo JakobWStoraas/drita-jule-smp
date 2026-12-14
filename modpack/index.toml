@@ -561,7 +561,7 @@ metafile = true
 
 [[files]]
 file = "options.txt"
-hash = "04b309bcb74a073b38355ee6367bf5dbf5337a3dc5cdae8a892581869aad23f9"
+hash = "2b9c86e2677f5b75d8263193da1e0b98dacdc04d35896a45a1a800efc049342e"
 
 [[files]]
 file = "resourcepacks/3d-default.pw.toml"

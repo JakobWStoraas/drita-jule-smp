@@ -20,8 +20,8 @@ guiScale:3
 joinedFirstServer:true
 onboardAccessibility:true
 operatorItemsTab:true
-resourcePacks:["vanilla","fabric","continuity:glass_pane_culling_fix","continuity:default","file/SodiumTranslations.zip","file/Chat Reporting Helper.zip","file/Eating Animation[1.0.1].zip","file/3D Default 1.21.2+ v1.16.0.zip","file/\u00a71Better.3D.Blocks-v3.0.1-26.3.zip","file/RAYs_3D_Ladders_v2.4.zip","file/RAYs_3D_Rails_v3.7.zip","file/!       \u00a7f\u00a7lGlowing Ores.zip","file/FreshAnimations_v1.11.2_26.1+.zip","file/FA+All_Extensions-v1.10.1.zip"]
-incompatibleResourcePacks:["vanilla","fabric","continuity:glass_pane_culling_fix","continuity:default","file/SodiumTranslations.zip","file/Chat Reporting Helper.zip","file/Eating Animation[1.0.1].zip","file/3D Default 1.21.2+ v1.16.0.zip","file/\u00a71Better.3D.Blocks-v3.0.1-26.3.zip","file/RAYs_3D_Ladders_v2.4.zip","file/RAYs_3D_Rails_v3.7.zip","file/!       \u00a7f\u00a7lGlowing Ores.zip","file/FreshAnimations_v1.11.2_26.1+.zip","file/FA+All_Extensions-v1.10.1.zip"]
+resourcePacks:["vanilla","fabric","continuity:glass_pane_culling_fix","continuity:default","decorationx_christmas:snowball_fun_lang","file/SodiumTranslations.zip","file/Eating Animation[1.0.1].zip","file/3D Default 1.21.2+ v1.16.0.zip","file/§1Better.3D.Blocks-v3.0.1-26.3.zip","file/RAYs_3D_Ladders_v2.4.zip","file/RAYs_3D_Rails_v3.7.zip","file/!       §f§lGlowing Ores.zip","file/FreshAnimations_v1.11.2_26.1+.zip","file/FA+All_Extensions-v1.10.1.zip"]
+incompatibleResourcePacks:["file/!       §f§lGlowing Ores.zip"]
 skipMultiplayerWarning:true
 telemetryOptInExtra:false
 tutorialStep:none
