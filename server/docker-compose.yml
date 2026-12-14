@@ -40,9 +40,9 @@ services:
       ONLINE_MODE: "true"
 
       # --- Whitelist & Admin (Whitelist AV - beskyttet med Ledger & Claims) ---
+      OVERRIDE_SERVER_PROPERTIES: "true"
       ENABLE_WHITELIST: "false"
       ENFORCE_WHITELIST: "false"
-      WHITELIST: "${MC_WHITELIST:-}"
       OPS: "${MC_OPS:-}"
 
       # --- RCON & Konsoll-pipe (RCON for backups, pipe for spark/konsollkommandoer) ---
