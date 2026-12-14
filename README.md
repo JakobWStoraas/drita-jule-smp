@@ -26,11 +26,14 @@ Prosjektet er bygget for å kunne redigeres sømløst på både **Mac** og **sta
 4. Modrinth laster automatisk ned Minecraft `26.3`, Fabric `0.20.1`, alle mods, shaders og konfigurasjoner!
 
 ### Viktige Hurtigtaster i Spillet
-- **VeinMiner (Hugg hele trær / malm-årer):** Hold inne **`§` / `~` (Grave-tasten, rett under Esc)** mens du hugger med øks eller hakke.
+- **VeinMiner (Malm-årer):** Fungerer automatisk når du miner malm med hakke (bruk `/veinminer toggle` for å skru av/på).
+- **FallingTree (Trær):** Hugg nederste blokk på et tre med øks for å felle hele treet (hold **`Shift`** for én blokk).
 - **Simple Voice Chat (Innstillinger & Mikrofon-test):** Trykk **`V`** inne i spillet.
 - **Skru på/av Shaders (Complementary Reimagined):** Trykk **`K`** inne i spillet (eller gå inn på *Options -> Video Settings -> Shader Packs*).
-- **Verdenskart (Xaero's World Map):** Trykk **`M`**.
-- **Ryggsekk (Traveler's Backpack):** Trykk **`B`**.
+- **Verdenskart (Xaero's World Map):** Trykk **`M`** (høyreklikk for waypoints eller chunk-claims).
+- **Ryggsekk (Traveler's Backpack):** Trykk **`B`** *(Xaero's New Waypoint er skrudd av fra `B` for å unngå konflikt)*.
+- **Zoom (Zoomify):** Hold inne **`C`** (scroll for mer zoom).
+- **Effortless Building:** Trykk **`Alt`** for byggemenyen i Survival.
 - **Zoom (Zoomify):** Hold inne **`C`**.
 
 ---

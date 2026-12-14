@@ -61,6 +61,7 @@
         <a href="#hoydepunkter">Mods</a>
         <a href="#hurtigtaster">Hurtigtaster</a>
         <a href="#regler-og-tips">Regler &amp; Tips</a>
+        <a href="/map/" target="_blank" rel="noopener noreferrer" class="nav-map-link">🗺️ 3D-kart</a>
       </nav>
       <button id="snow-toggle" class="snow-toggle" type="button" aria-pressed="true" title="Skru snøfall av eller på">
         <span aria-hidden="true">❄️</span>
@@ -131,6 +132,25 @@
           </a>
         </div>
       </div>
+
+      <!-- Live 3D-kart banner -->
+      <a href="/map/" target="_blank" rel="noopener noreferrer" class="action-card map-banner-card">
+        <div class="map-banner-left">
+          <span class="map-banner-icon" aria-hidden="true">🗺️</span>
+          <div>
+            <div class="action-label">Live 3D-verdenskart (BlueMap)</div>
+            <div class="map-banner-desc">Utforsk hele vinterverdenen, fjellene og basene i 3D rett i nettleseren på <code>mc.drita.no/map</code></div>
+          </div>
+        </div>
+        <span class="btn btn-secondary map-banner-btn">
+          Åpne 3D-kart
+          <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <line x1="10" y1="14" x2="21" y2="3"></line>
+          </svg>
+        </span>
+      </a>
     </section>
 
     <!-- STEG-FOR-STEG INSTALLASJON -->
@@ -178,7 +198,7 @@
           <div class="step-num">3</div>
           <h3>Start spillet &amp; koble til</h3>
           <p>
-            Vent til nedlastingen er ferdig og klikk <strong>Play</strong>. Gå til <strong>Multiplayer → Add Server</strong> og lim inn serveradressen <code class="inline-ip" data-ip-display>__SERVER_ADDRESS__</code>.
+            Vent til nedlastingen er ferdig og klikk <strong>Play</strong>. Gå til <strong>Multiplayer</strong> – serveren <strong>Drita</strong> (<code class="inline-ip" data-ip-display>__SERVER_ADDRESS__</code>) ligger allerede ferdig i listen!
           </p>
           <button type="button" class="step-link step-link-btn" data-copy-ip>
             <span class="copy-label">Kopier <span data-ip-display>__SERVER_ADDRESS__</span></span>
@@ -233,7 +253,7 @@
         <article class="glass-card feature-card">
           <div class="feature-icon" aria-hidden="true">🧭</div>
           <h3>Mindre Grinding (QoL)</h3>
-          <p>Hugg hele trær og malm-årer med <strong>VeinMiner</strong>, teleporter mellom baser med <strong>Waystones</strong>, bær mer med <strong>Traveler's Backpack</strong> og naviger med <strong>Xaero's Kart</strong> &amp; <strong>JEI</strong>.</p>
+          <p>Min hele malm-årer automatisk med <strong>VeinMiner</strong>, fell hele trær på ett slag med <strong>FallingTree</strong>, teleporter med <strong>Waystones</strong>, bær mer i <strong>Traveler's Backpack</strong> og bygg raskere med <strong>Effortless Building</strong>.</p>
         </article>
       </div>
     </section>
@@ -247,14 +267,18 @@
 
       <div class="keybinds-grid">
         <div class="glass-card keybind-card">
-          <div class="keycap-group">
-            <kbd class="keycap">§</kbd>
-            <span class="key-or">/</span>
-            <kbd class="keycap">~</kbd>
-          </div>
+          <kbd class="keycap" style="font-size:0.85rem; padding:0 10px; width:auto;">Auto</kbd>
           <div>
-            <h3>VeinMiner</h3>
-            <p>Hold inne tasten rett under <code>Esc</code> mens du hugger trær eller malm-årer.</p>
+            <h3>VeinMiner (Malm)</h3>
+            <p>Fungerer <strong>automatisk</strong> når du miner malm med hakke! Bruk <code>/veinminer toggle</code> i chatten for å skru av/på.</p>
+          </div>
+        </div>
+
+        <div class="glass-card keybind-card">
+          <kbd class="keycap" style="font-size:0.85rem; padding:0 10px; width:auto;">Øks</kbd>
+          <div>
+            <h3>FallingTree (Trær)</h3>
+            <p>Hugg nederste blokk på et tre med øks for å felle hele treet. Hold <code>Shift</code> for å hugge én blokk.</p>
           </div>
         </div>
 
@@ -277,8 +301,8 @@
         <div class="glass-card keybind-card">
           <kbd class="keycap">M</kbd>
           <div>
-            <h3>Verdenskart</h3>
-            <p>Åpne Xaero's World Map og sett waypoints til basen din.</p>
+            <h3>Verdenskart &amp; Waypoints</h3>
+            <p>Åpne Xaero's World Map – høyreklikk på kartet for waypoints eller chunk-claims (eller trykk <code>U</code> for waypoints).</p>
           </div>
         </div>
 
@@ -286,7 +310,7 @@
           <kbd class="keycap">B</kbd>
           <div>
             <h3>Ryggsekk</h3>
-            <p>Åpne Traveler's Backpack når du har den på ryggen.</p>
+            <p>Åpne Traveler's Backpack når du har den på ryggen (uten konflikt med Xaero's waypoint).</p>
           </div>
         </div>
 
@@ -294,7 +318,15 @@
           <kbd class="keycap">C</kbd>
           <div>
             <h3>Zoom</h3>
-            <p>Hold inne for å zoome inn over fjellene med Zoomify.</p>
+            <p>Hold inne for å zoome inn over fjellene med Zoomify (scroll for mer zoom).</p>
+          </div>
+        </div>
+
+        <div class="glass-card keybind-card">
+          <kbd class="keycap" style="font-size:0.85rem; padding:0 10px; width:auto;">Alt</kbd>
+          <div>
+            <h3>Effortless Building</h3>
+            <p>Åpne byggemenyen for linjer, vegger, gulv, sirkler og speiling i Survival.</p>
           </div>
         </div>
       </div>

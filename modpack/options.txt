@@ -26,3 +26,4 @@ skipMultiplayerWarning:true
 telemetryOptInExtra:false
 tutorialStep:none
 key_zoomify.key.zoom:key.keyboard.c
+key_gui.xaero_new_waypoint:key.keyboard.unknown
