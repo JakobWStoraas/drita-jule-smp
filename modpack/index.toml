@@ -29,10 +29,6 @@ file = "config/entity_texture_features.json"
 hash = "6a3760d2b7828efc524976294cc6fd17f16bdda9d9827bd55f8fcd58ce724355"
 
 [[files]]
-file = "config/fabric_loader_dependencies.json"
-hash = "45e29d76f7a9a9c5c054b5629019cfcee3a830fba2c340e89e5bf979784c0cbe"
-
-[[files]]
 file = "config/fastquit.toml"
 hash = "17225e085e6759210cec7e829e00c8c90f9c5d38714835cb5da9c98398842f7d"
 
@@ -411,11 +407,6 @@ metafile = true
 [[files]]
 file = "mods/polymer.pw.toml"
 hash = "d0966043b45af4510a25bc3cacb542200eeb08328b1bc24317204274116e4f23"
-metafile = true
-
-[[files]]
-file = "mods/polytone.pw.toml"
-hash = "16bcef6d2740be5e946b5d143ccbc22632f874683ef31fcd258162756189206b"
 metafile = true
 
 [[files]]
