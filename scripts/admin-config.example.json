@@ -1,0 +1,9 @@
+{
+  "host": "DIN-SERVER-IP",
+  "user": "ubuntu",
+  "key_path": "C:\\Users\\DittNavn\\Downloads\\ssh-key.key",
+  "remote_dir": "~/drita-jule-smp/server",
+  "site_url": "https://mc.drita.no",
+  "fallback_url": "http://DIN-SERVER-IP",
+  "port": 8765
+}

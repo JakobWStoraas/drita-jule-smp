@@ -8,7 +8,8 @@ server/data/
 server/backups/
 server/.env
 
-# Midlertidige filer
+# Midlertidige filer & lokal admin-konfigurasjon (aldri push IP eller lokal SSH-sti!)
 *.log
 *.tmp
 __pycache__/
+scripts/admin-config.json
