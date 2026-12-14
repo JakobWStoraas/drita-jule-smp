@@ -95,7 +95,7 @@ def run_rcon(mc_command: str, timeout: int = 20) -> dict:
         # Kjør via mc-send-to-console hvis pipe er aktiv, ellers rcon-cli, og les ferske logglinjer!
         remote = (
             "BEFORE=$(sudo docker logs drita-jule-smp 2>&1 | wc -l); "
-            f"(sudo docker exec drita-jule-smp mc-send-to-console {quoted} 2>/dev/null "
+            f"(sudo docker exec -u 1000 drita-jule-smp mc-send-to-console {quoted} 2>/dev/null "
             f"|| sudo docker exec drita-jule-smp rcon-cli {quoted}); "
             "sleep 1.2; "
             "AFTER=$(sudo docker logs drita-jule-smp 2>&1 | wc -l); "
