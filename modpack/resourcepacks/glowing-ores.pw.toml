@@ -1,0 +1,15 @@
+name = "Glowing Ores"
+filename = "!       §f§lGlowing Ores.zip"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/iMWLV7CE/versions/akdVHnuK/%21%20%20%20%20%20%20%20%C2%A7f%C2%A7lGlowing%20Ores.zip"
+hash-format = "sha512"
+hash = "a87475867b1aeffb9ca3bdda587862243ade010f45e188c00b4b48ae2b09d7370ace7dbc21710d142a0f87727828eb5980fd203d34972aee3cb641cc0caf4fa5"
+sha1 = "158ebdb69a661efba92c922ec69cf610df2c1799"
+size = 357885
+
+[update]
+[update.modrinth]
+mod-id = "iMWLV7CE"
+version = "akdVHnuK"

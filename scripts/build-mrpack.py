@@ -7,6 +7,8 @@ Fungerer rett ut av boksen på både Mac og Windows (krever kun Python 3, ingen 
 import hashlib
 import json
 import re
+import urllib.parse
+import urllib.request
 import zipfile
 from pathlib import Path
 
@@ -29,11 +31,56 @@ def parse_simple_toml(text: str) -> dict:
             for part in sec_name.split("."):
                 section = section.setdefault(part, {})
             continue
-        m = re.match(r'^([A-Za-z0-9_-]+)\s*=\s*"(.*)"$', line)
-        if m:
-            k, v = m.group(1), m.group(2).replace('\\"', '"')
+        m_str = re.match(r'^([A-Za-z0-9_-]+)\s*=\s*"(.*)"$', line)
+        if m_str:
+            k, v = m_str.group(1), m_str.group(2).replace('\\"', '"')
             section[k] = v
+            continue
+        m_int = re.match(r'^([A-Za-z0-9_-]+)\s*=\s*([0-9]+)$', line)
+        if m_int:
+            section[m_int.group(1)] = int(m_int.group(2))
     return result
+
+
+def ensure_modrinth_file_metadata(pw_files: list[Path]) -> None:
+    """Henter sha1 og filstørrelse (size) fra Modrinth API hvis det mangler i .pw.toml."""
+    missing = {}
+    for fpath in pw_files:
+        pw = parse_simple_toml(fpath.read_text(encoding="utf-8"))
+        dl = pw.get("download", {})
+        if "sha1" not in dl or "size" not in dl:
+            ver_id = pw.get("update", {}).get("modrinth", {}).get("version")
+            if ver_id:
+                missing[ver_id] = (fpath, pw)
+
+    if not missing:
+        return
+
+    ids_param = urllib.parse.quote(json.dumps(list(missing.keys())))
+    url = f"https://api.modrinth.com/v2/versions?ids={ids_param}"
+    req = urllib.request.Request(url, headers={"User-Agent": "DritaJuleSMP-Builder/1.0"})
+    with urllib.request.urlopen(req, timeout=15) as resp:
+        versions_data = json.loads(resp.read().decode("utf-8"))
+
+    for v in versions_data:
+        vid = v["id"]
+        if vid not in missing:
+            continue
+        fpath, pw = missing[vid]
+        fn = pw.get("filename")
+        file_obj = next((x for x in v["files"] if x["filename"] == fn), v["files"][0])
+        sha1 = file_obj["hashes"]["sha1"]
+        sha512 = file_obj["hashes"]["sha512"]
+        size = file_obj["size"]
+
+        raw = fpath.read_text(encoding="utf-8")
+        target_line = f'hash = "{sha512}"'
+        if target_line in raw and "sha1 =" not in raw:
+            raw = raw.replace(
+                target_line,
+                f'{target_line}\nsha1 = "{sha1}"\nsize = {size}',
+            )
+            fpath.write_text(raw, encoding="utf-8")
 
 
 def main():
@@ -41,6 +88,9 @@ def main():
     version = pack_meta.get("version", "1.0.0")
     mc_version = pack_meta.get("versions", {}).get("minecraft", "26.3")
     fabric_version = pack_meta.get("versions", {}).get("fabric", "0.20.1")
+
+    pw_files = sorted(MODPACK_DIR.rglob("*.pw.toml"))
+    ensure_modrinth_file_metadata(pw_files)
 
     # 1. Oppdater index.toml med SHA256 for alle filer i modpack/
     all_tracked = sorted(
@@ -71,16 +121,20 @@ def main():
             s_env = "required" if side in ("both", "server") else "unsupported"
             if sub_folder == "shaderpacks":
                 c_env, s_env = "optional", "unsupported"
+            hashes = {
+                dl.get("hash-format", "sha512"): dl.get("hash", ""),
+            }
+            if "sha1" in dl:
+                hashes["sha1"] = dl["sha1"]
             mrpack_files.append({
                 "path": f"{sub_folder}/{pw['filename']}",
-                "hashes": {
-                    dl.get("hash-format", "sha512"): dl.get("hash", "")
-                },
+                "hashes": hashes,
                 "env": {
                     "client": c_env,
-                    "server": s_env
+                    "server": s_env,
                 },
                 "downloads": [dl.get("url", "")],
+                "fileSize": int(dl.get("size", 0)),
             })
 
     index_content = "".join(index_lines)
@@ -113,6 +167,11 @@ def main():
         zi = zipfile.ZipInfo("modrinth.index.json", date_time=(2026, 11, 17, 12, 0, 0))
         zi.compress_type = zipfile.ZIP_DEFLATED
         zmr.writestr(zi, json.dumps(mrpack_index, indent=2))
+        icon_file = MODPACK_DIR / "icon.png"
+        if icon_file.exists():
+            izi = zipfile.ZipInfo("icon.png", date_time=(2026, 11, 17, 12, 0, 0))
+            izi.compress_type = zipfile.ZIP_DEFLATED
+            zmr.writestr(izi, icon_file.read_bytes())
         for fpath in all_tracked:
             if fpath.name.endswith(".pw.toml"):
                 continue
@@ -121,7 +180,7 @@ def main():
             fzi.compress_type = zipfile.ZIP_DEFLATED
             zmr.writestr(fzi, fpath.read_bytes())
 
-    print(f"✅ Oppdatert index.toml og bygget: {mrpack_path}")
+    print(f"[OK] Oppdatert index.toml og bygget: {mrpack_path} ({len(mrpack_files)} filer)")
 
 
 if __name__ == "__main__":

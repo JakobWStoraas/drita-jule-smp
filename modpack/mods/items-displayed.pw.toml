@@ -1,0 +1,15 @@
+name = "Items Displayed [Fabric]"
+filename = "ItemsDisplayed - v1.3-26.3.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/Guh4HXen/versions/3krA6i3n/ItemsDisplayed%20-%20v1.3-26.3.jar"
+hash-format = "sha512"
+hash = "5a5349314b89d701a5ca49bf45735cb169e0e95a04520dd3bdd6e9fc403886a02d4f0014e5c3c34393e1a3eb776dbffb6f56191cc1c551f092c432235203eab6"
+sha1 = "99d45ce509dcc0db4b2b82278ff5dc80212eeac1"
+size = 517894
+
+[update]
+[update.modrinth]
+mod-id = "Guh4HXen"
+version = "3krA6i3n"

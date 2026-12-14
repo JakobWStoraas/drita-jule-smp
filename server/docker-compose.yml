@@ -5,7 +5,7 @@
 
 services:
   mc:
-    image: itzg/minecraft-server:java21
+    image: itzg/minecraft-server:java25
     container_name: drita-jule-smp
     restart: unless-stopped
     tty: true
@@ -15,21 +15,21 @@ services:
       - "24454:24454/udp"   # Simple Voice Chat (Proximity Voice)
     environment:
       EULA: "TRUE"
-      TYPE: "FABRIC"
-      VERSION: "26.3"
-      FABRIC_LOADER_VERSION: "0.20.1"
+
+      # --- Modrinth Modpack-installasjon direkte fra dist/.mrpack ---
+      # TYPE=MODRINTH leser Minecraft 26.3 + Fabric 0.20.1 + mods/overrides direkte fra .mrpack
+      TYPE: "MODRINTH"
+      MODRINTH_MODPACK: "/modpacks/Drita-Jule-SMP-1.0.0.mrpack"
 
       # --- Ytelse & RAM (Juster MEMORY i .env ved behov, standard 12G) ---
       MEMORY: "${MC_MEMORY:-12G}"
       USE_AIKAR_FLAGS: "true"
 
-      # --- Modrinth Modpack-installasjon direkte fra dist/.mrpack ---
-      MODRINTH_MODPACK: "/modpacks/Drita-Jule-SMP-1.0.0.mrpack"
-      MODRINTH_DOWNLOAD_DEPENDENCIES: "required"
-
       # --- Server-innstillinger for Drita Jule SMP ---
       SERVER_NAME: "Drita Jule SMP"
       MOTD: "\u00a7b\u2744 \u00a7lDRITA JULE SMP \u00a7r\u00a7b\u2744\n\u00a7fVelkommen til julens koseligste server!"
+      ICON: "/modpacks/icon.png"
+      OVERRIDE_ICON: "TRUE"
       DIFFICULTY: "normal"
       MODE: "survival"
       MAX_PLAYERS: "12"

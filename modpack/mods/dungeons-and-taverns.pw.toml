@@ -6,6 +6,8 @@ side = "both"
 url = "https://cdn.modrinth.com/data/tpehi7ww/versions/hn5CugpP/dungeons-and-taverns-6.1.0.jar"
 hash-format = "sha512"
 hash = "b143a1780d8eda2b548307f6cbd22b9e8b7a8b34e7f65de63179c94331ce875d72a2bdc0e01b885cfdeb09c13f215dfb8016d00f4511270ba9dd3c0744fcff9e"
+sha1 = "4e720945fda993b5f8da5c206dd1d5e8a46aecb8"
+size = 42595560
 
 [update]
 [update.modrinth]

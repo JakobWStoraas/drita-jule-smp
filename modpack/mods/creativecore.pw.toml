@@ -6,6 +6,8 @@ side = "both"
 url = "https://cdn.modrinth.com/data/OsZiaDHq/versions/pB8O6fTf/CreativeCore_FABRIC_v2.14.25_mc26.3.jar"
 hash-format = "sha512"
 hash = "850a061691e57815ba9ab5df9c6ff2ab2a452496660059fec0c6fdeb10cee18b3fd67b3f7b7c5aea5725db5da1df2df68a0b5d9cc04c0ba251524aabac2f4890"
+sha1 = "4d28a1ccab6a6d6709472ee3fb23c6e06f291830"
+size = 1422746
 
 [update]
 [update.modrinth]

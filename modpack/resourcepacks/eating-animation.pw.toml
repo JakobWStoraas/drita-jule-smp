@@ -1,0 +1,15 @@
+name = "Eating Animation"
+filename = "Eating Animation[1.0.1].zip"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/o962rBDR/versions/mOXIOI4W/Eating%20Animation%5B1.0.1%5D.zip"
+hash-format = "sha512"
+hash = "d468db700cad1c18ad07a825932a295b24a8dd94823d5129a79db8eb5e8761789966662c67519c9ced48a97bf0e81de6052393e8b65f6a2a1a1917937f22a93c"
+sha1 = "2a6c540002eb6ec9a8ed14c1befb7475b511825f"
+size = 168994
+
+[update]
+[update.modrinth]
+mod-id = "o962rBDR"
+version = "mOXIOI4W"

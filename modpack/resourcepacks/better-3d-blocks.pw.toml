@@ -1,0 +1,15 @@
+name = "Better 3D Blocks"
+filename = "§1Better.3D.Blocks-v3.0.1-26.3.zip"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/MKDpigoV/versions/fB5ntfBX/%C2%A71Better.3D.Blocks-v3.0.1-26.3.zip"
+hash-format = "sha512"
+hash = "5a2fcee166da429e177dee9ff2584d6677847820835737e7af4c27fbbc23ecd5bc9445d04ddbb8a87d99e8b85caa341448cf795ba6b66c1b13319247394f1672"
+sha1 = "68afeb152aabfb765fe2b8af5fe02b8dcc2e1676"
+size = 2924638
+
+[update]
+[update.modrinth]
+mod-id = "MKDpigoV"
+version = "fB5ntfBX"

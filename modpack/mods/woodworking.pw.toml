@@ -1,0 +1,15 @@
+name = "Woodcutter"
+filename = "woodworking-1.2.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/xdefGJBZ/versions/WHhL2nBy/woodworking-1.2.jar"
+hash-format = "sha512"
+hash = "b74c590b620a0cbbff6b6b6f78d82ac387b368b41b851f62ddca4462af1d14a703456edf7b4a22cfec167d5ea4790a405c93edfce6e76984b648606a845a4d8a"
+sha1 = "7be563df1003c8d4f3331dfb5604b739bf362961"
+size = 83991
+
+[update]
+[update.modrinth]
+mod-id = "xdefGJBZ"
+version = "WHhL2nBy"

@@ -6,6 +6,8 @@ side = "both"
 url = "https://cdn.modrinth.com/data/u6dRKJwZ/versions/zX75GFgt/jei-26.3-fabric-31.17.0.113.jar"
 hash-format = "sha512"
 hash = "93d8cb38cd555c3fa476ec8fe439d3f41fbd1da6f942c821384c3acc35059db3140fe3257622ea1097033e39c00c1211dd59e209db4e09068e979e336f0cb420"
+sha1 = "8396b8438edeb3869cb559dacd6ee282613ccdde"
+size = 4829947
 
 [update]
 [update.modrinth]

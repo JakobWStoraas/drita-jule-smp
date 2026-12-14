@@ -6,6 +6,8 @@ side = "both"
 url = "https://cdn.modrinth.com/data/LOpKHB2A/versions/prbIOsDC/waystones-fabric-26.3-26.3.0.3.jar"
 hash-format = "sha512"
 hash = "1b4d1208382f4568f83341c7cc412354beb5c360e4f0bf0718615908e05a4a6eddc1abca8e3a7b233d273d5d95f93dff7f954072e4939f97edb8180021e83619"
+sha1 = "606b37a18939e59bf0a3fbcb48db5d27ebd7f7ae"
+size = 1262275
 
 [update]
 [update.modrinth]

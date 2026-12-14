@@ -1,0 +1,15 @@
+name = "Simple Hats"
+filename = "simplehats-fabric-26.3-0.4.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/iSkQCp6b/versions/sB91TMqR/simplehats-fabric-26.3-0.4.1.jar"
+hash-format = "sha512"
+hash = "d05aa3d65418035fdb3c93b8c8352ac5f568797fe2bd621ef367ecb8ae40270c9567d71df2e81144cce958537551268ac1243c90db0136f0d60d50faf211dcd5"
+sha1 = "49a183350017af0cbee0500546daa3ddf7ebe287"
+size = 1529831
+
+[update]
+[update.modrinth]
+mod-id = "iSkQCp6b"
+version = "sB91TMqR"

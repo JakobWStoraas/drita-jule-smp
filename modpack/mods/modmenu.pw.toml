@@ -6,6 +6,8 @@ side = "client"
 url = "https://cdn.modrinth.com/data/mOgUt4GM/versions/xckkBHD5/modmenu-21.0.1.jar"
 hash-format = "sha512"
 hash = "d00d52d5342728da13a6237f76c50fc5fd1c62d8112ae4e07726bbc64d2019a76130d6b2968765df81c6499225588eacee6681eebc13c0ada3cad91fc8ab2984"
+sha1 = "884ab621735264187ccbfc87017cf55bb54d47ee"
+size = 862761
 
 [update]
 [update.modrinth]
