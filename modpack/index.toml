@@ -556,7 +556,7 @@ metafile = true
 
 [[files]]
 file = "options.txt"
-hash = "8cf19d4e4907e4d7ddc5d8e9b851ffc5ffe654e1645aa9e7e19de715590e5e6f"
+hash = "11924e7bf74a269d971ca582d3de1ec11d49de782d40d6ba15166852678366a4"
 
 [[files]]
 file = "resourcepacks/3d-default.pw.toml"
@@ -607,6 +607,10 @@ metafile = true
 file = "resourcepacks/translations-for-sodium.pw.toml"
 hash = "bf9ea5de5e04322b31e546133e91f202dfec15933f8ebeebbbbc12ef64092191"
 metafile = true
+
+[[files]]
+file = "servers.dat"
+hash = "10f698d9feff1e7e087162c4053ecb07fe3c6567085585c1a576fb8c7c3f8c6f"
 
 [[files]]
 file = "shaderpacks/complementary-reimagined.pw.toml"

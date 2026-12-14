@@ -1,4 +1,5 @@
 version:5023
+lang:en_us
 biomeBlendRadius:2
 cutoutLeaves:true
 entityDistanceScaling:1.0
