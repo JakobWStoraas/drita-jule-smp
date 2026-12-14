@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drita Jule SMP — Minecraft __MC_VERSION__ Fabric</title>
+  <meta name="description" content="Bli med på Drita Jule SMP! Last ned modpacken (.mrpack), kopier serveradressen __SERVER_ADDRESS__ og kom i julestemning i Minecraft __MC_VERSION__." />
+  <meta name="theme-color" content="#0b1528" />
+
+  <!-- OpenGraph / Discord Embed -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="🎄 Drita Jule SMP — Minecraft __MC_VERSION__" />
+  <meta property="og:description" content="Koselig jule-SMP med evig vinter, juledekor, Simple Voice Chat og shaders. Last ned modpacken (.mrpack) og koble til på __SERVER_ADDRESS__!" />
+  <meta property="og:url" content="__BASE_URL__/" />
+  <meta property="og:image" content="__BASE_URL__/assets/icon.png" />
+  <meta name="twitter:card" content="summary" />
+
+  <link rel="icon" type="image/png" href="/assets/icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/style.css" />
+</head>
+<body>
+  <!-- Subtil snøfall-bakgrunn -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- Dekorative julelys øverst -->
+  <div class="fairy-lights" aria-hidden="true">
+    <ul class="light-strand">
+      <li class="bulb bulb-gold"></li>
+      <li class="bulb bulb-red"></li>
+      <li class="bulb bulb-ice"></li>
+      <li class="bulb bulb-green"></li>
+      <li class="bulb bulb-amber"></li>
+      <li class="bulb bulb-gold"></li>
+      <li class="bulb bulb-red"></li>
+      <li class="bulb bulb-ice"></li>
+      <li class="bulb bulb-green"></li>
+      <li class="bulb bulb-amber"></li>
+      <li class="bulb bulb-gold"></li>
+      <li class="bulb bulb-red"></li>
+      <li class="bulb bulb-ice"></li>
+      <li class="bulb bulb-green"></li>
+      <li class="bulb bulb-amber"></li>
+      <li class="bulb bulb-gold"></li>
+      <li class="bulb bulb-red"></li>
+      <li class="bulb bulb-ice"></li>
+    </ul>
+  </div>
+
+  <!-- Toppbar -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand-mini">
+        <img src="/assets/icon.png" alt="Drita Jule SMP ikon" class="brand-mini-icon" />
+        <span>Drita Jule SMP</span>
+      </a>
+      <nav class="topnav" aria-label="Hovedmeny">
+        <a href="#slik-blir-du-med">Installasjon</a>
+        <a href="#hoydepunkter">Mods</a>
+        <a href="#hurtigtaster">Hurtigtaster</a>
+        <a href="#regler-og-tips">Regler &amp; Tips</a>
+      </nav>
+      <button id="snow-toggle" class="snow-toggle" type="button" aria-pressed="true" title="Skru snøfall av eller på">
+        <span aria-hidden="true">❄️</span>
+        <span class="snow-toggle-label">Snø: På</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero container">
+      <div class="status-pill status-loading" id="status-pill" role="status" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="status-text">Sjekker serverstatus...</span>
+      </div>
+
+      <div class="hero-emblem-wrap">
+        <div class="hero-emblem-glow" aria-hidden="true"></div>
+        <img src="/assets/icon.png" alt="Drita Jule SMP Logo" class="hero-emblem" />
+      </div>
+
+      <h1 class="hero-title">Drita Jule SMP</h1>
+      <p class="hero-subtitle">
+        Julens koseligste Minecraft-server for vennegjengen – med evig vinterverden, 235+ juledekorasjoner, nærhets-voice chat og ferdig oppsatte shaders.
+      </p>
+
+      <div class="meta-chips" id="meta-chips">
+        <span class="chip"><span class="chip-dot chip-dot-ice"></span> Minecraft <strong id="meta-mc">__MC_VERSION__</strong></span>
+        <span class="chip"><span class="chip-dot chip-dot-gold"></span> Fabric <strong id="meta-fabric">0.20.1</strong></span>
+        <span class="chip"><span class="chip-dot chip-dot-green"></span> <strong id="meta-mods">88</strong> mods</span>
+        <span class="chip"><span class="chip-dot chip-dot-red"></span> Pakke <strong id="meta-version">v__PACK_VERSION__</strong></span>
+      </div>
+
+      <!-- Hovedkort: IP + Nedlasting -->
+      <div class="action-deck">
+        <div class="action-card ip-card">
+          <div class="action-card-header">
+            <span class="action-label">Serveradresse (Java Edition)</span>
+            <span class="action-hint">Klikk for å kopiere</span>
+          </div>
+          <div class="ip-box">
+            <code id="server-address" class="ip-text">__SERVER_ADDRESS__</code>
+            <button id="copy-ip-btn" class="btn btn-secondary" type="button" data-copy-ip>
+              <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span class="copy-label">Kopier IP</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="action-card download-card">
+          <div class="action-card-header">
+            <span class="action-label">Påkrevd Modpack (Modrinth)</span>
+            <span class="action-hint" id="pack-meta-hint">__PACK_VERSION__ • Klar til import</span>
+          </div>
+          <a id="download-btn" href="/download/latest.mrpack" class="btn btn-primary btn-download" download>
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span class="download-btn-text">
+              <strong>Last ned Modpack (.mrpack)</strong>
+              <small id="download-filename">Drita-Jule-SMP-__PACK_VERSION__.mrpack</small>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEG-FOR-STEG INSTALLASJON -->
+    <section id="slik-blir-du-med" class="section container">
+      <div class="section-head">
+        <span class="section-eyebrow">Kom i gang på 2 minutter</span>
+        <h2>Slik blir du med på serveren</h2>
+        <p>Modpacken installerer Minecraft, Fabric, alle mods, resource packs og shaders helt automatisk via Modrinth App.</p>
+      </div>
+
+      <div class="steps-grid">
+        <article class="glass-card step-card">
+          <div class="step-num">1</div>
+          <h3>Last ned Modrinth App</h3>
+          <p>
+            Bruk <strong>Modrinth App</strong> i stedet for vanlig Minecraft Launcher (fungerer på både Windows og Mac). Logg inn med Microsoft-kontoen din.
+          </p>
+          <a href="https://modrinth.com/app" target="_blank" rel="noopener noreferrer" class="step-link">
+            Last ned Modrinth App
+            <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+          </a>
+        </article>
+
+        <article class="glass-card step-card">
+          <div class="step-num">2</div>
+          <h3>Importer .mrpack-filen</h3>
+          <p>
+            Last ned <strong>.mrpack</strong>-filen over. Åpne Modrinth App, klikk på <code>+</code> (Create new profile) i menyen til venstre, velg fanen <strong>Import from file</strong> og velg filen du nettopp lastet ned.
+          </p>
+          <a href="/download/latest.mrpack" class="step-link" download>
+            Last ned .mrpack her
+            <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+          </a>
+        </article>
+
+        <article class="glass-card step-card">
+          <div class="step-num">3</div>
+          <h3>Start spillet &amp; koble til</h3>
+          <p>
+            Vent til nedlastingen er ferdig og klikk <strong>Play</strong>. Gå til <strong>Multiplayer → Add Server</strong> og lim inn serveradressen <code class="inline-ip" data-ip-display>__SERVER_ADDRESS__</code>.
+          </p>
+          <button type="button" class="step-link step-link-btn" data-copy-ip>
+            <span class="copy-label">Kopier <span data-ip-display>__SERVER_ADDRESS__</span></span>
+            <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <!-- HØYDEPUNKTER I MODPACKEN -->
+    <section id="hoydepunkter" class="section container">
+      <div class="section-head">
+        <span class="section-eyebrow">Hva som venter i verdenen</span>
+        <h2>Høydepunkter i Julepakken</h2>
+        <p>Håndplukket for å gi maksimal julestemning, bedre flyt og mindre kjedelig grinding – uten å føles rotete.</p>
+      </div>
+
+      <div class="features-grid">
+        <article class="glass-card feature-card">
+          <div class="feature-icon" aria-hidden="true">❄️</div>
+          <h3>Evig Vinter &amp; Episk Terreng</h3>
+          <p>Vår egen vinter-mod legger snø og is i alle vanlige biomer (mens ørken, savanne og badlands forblir tørre!). Kombinert med <strong>Tectonic</strong>-fjell, <strong>Towns and Towers</strong> og <strong>Dungeons and Taverns</strong>.</p>
+        </article>
+
+        <article class="glass-card feature-card">
+          <div class="feature-icon" aria-hidden="true">🎄</div>
+          <h3>Juledekor, Møbler &amp; Mat</h3>
+          <p>Pynt hytta med 235+ 3D-juleblokker fra <strong>DecorationX: Christmas</strong>, <strong>Macaw's Holidays &amp; Furniture</strong>, koselige matretter i <strong>Farmer's Delight</strong> og morsomme hatter fra <strong>Simple Hats</strong>.</p>
+        </article>
+
+        <article class="glass-card feature-card">
+          <div class="feature-icon" aria-hidden="true">🎙️</div>
+          <h3>Nærhets-Voice Chat</h3>
+          <p><strong>Simple Voice Chat</strong> er ferdig installert! Snakk direkte med de som står i nærheten av deg i spillet for ekstra god og kaotisk stemning.</p>
+        </article>
+
+        <article class="glass-card feature-card">
+          <div class="feature-icon" aria-hidden="true">✨</div>
+          <h3>Shaders, 3D &amp; Ytelse</h3>
+          <p><strong>Complementary Reimagined</strong>-shaders, <strong>Distant Horizons</strong>, <strong>Particle Rain</strong> (snøflak i vinden), <strong>Fresh Animations</strong> og <strong>3D Default</strong> – drevet av Sodium &amp; Lithium for høy FPS.</p>
+        </article>
+
+        <article class="glass-card feature-card">
+          <div class="feature-icon" aria-hidden="true">🪦</div>
+          <h3>Egen Loot &amp; Gravsteiner</h3>
+          <p>Med <strong>Lootr</strong> får alle sin egen loot i dungeon-kister, så ingen stikker av med alt! Og hvis uhellet er ute, tar <strong>Universal Graves</strong> vare på tingene dine i en gravstein.</p>
+        </article>
+
+        <article class="glass-card feature-card">
+          <div class="feature-icon" aria-hidden="true">🧭</div>
+          <h3>Mindre Grinding (QoL)</h3>
+          <p>Hugg hele trær og malm-årer med <strong>VeinMiner</strong>, teleporter mellom baser med <strong>Waystones</strong>, bær mer med <strong>Traveler's Backpack</strong> og naviger med <strong>Xaero's Kart</strong> &amp; <strong>JEI</strong>.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- HURTIGTASTER -->
+    <section id="hurtigtaster" class="section container">
+      <div class="section-head">
+        <span class="section-eyebrow">Greit å kunne inne i spillet</span>
+        <h2>Viktige hurtigtaster</h2>
+      </div>
+
+      <div class="keybinds-grid">
+        <div class="glass-card keybind-card">
+          <div class="keycap-group">
+            <kbd class="keycap">§</kbd>
+            <span class="key-or">/</span>
+            <kbd class="keycap">~</kbd>
+          </div>
+          <div>
+            <h3>VeinMiner</h3>
+            <p>Hold inne tasten rett under <code>Esc</code> mens du hugger trær eller malm-årer.</p>
+          </div>
+        </div>
+
+        <div class="glass-card keybind-card">
+          <kbd class="keycap">V</kbd>
+          <div>
+            <h3>Voice Chat</h3>
+            <p>Åpne Simple Voice Chat for mikrofon-valg, volum og test.</p>
+          </div>
+        </div>
+
+        <div class="glass-card keybind-card">
+          <kbd class="keycap">K</kbd>
+          <div>
+            <h3>Shaders av / på</h3>
+            <p>Skru Complementary Reimagined av eller på øyeblikkelig.</p>
+          </div>
+        </div>
+
+        <div class="glass-card keybind-card">
+          <kbd class="keycap">M</kbd>
+          <div>
+            <h3>Verdenskart</h3>
+            <p>Åpne Xaero's World Map og sett waypoints til basen din.</p>
+          </div>
+        </div>
+
+        <div class="glass-card keybind-card">
+          <kbd class="keycap">B</kbd>
+          <div>
+            <h3>Ryggsekk</h3>
+            <p>Åpne Traveler's Backpack når du har den på ryggen.</p>
+          </div>
+        </div>
+
+        <div class="glass-card keybind-card">
+          <kbd class="keycap">C</kbd>
+          <div>
+            <h3>Zoom</h3>
+            <p>Hold inne for å zoome inn over fjellene med Zoomify.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REGLER OG KJAPPE TIPS -->
+    <section id="regler-og-tips" class="section container">
+      <div class="section-head">
+        <span class="section-eyebrow">Så alle får en digg opplevelse</span>
+        <h2>Serverregler &amp; Kjappe tips</h2>
+      </div>
+
+      <div class="split-grid">
+        <article class="glass-card info-panel">
+          <div class="panel-header">
+            <span class="panel-badge badge-red">Regler</span>
+            <h3>Koselige SMP-regler</h3>
+          </div>
+          <ul class="clean-list rules-list">
+            <li>
+              <strong>Ingen griefing eller stjeling</strong>
+              <span>Ikke ødelegg andres bygg og ikke ta ting fra andres kister uten lov.</span>
+            </li>
+            <li>
+              <strong>PvP kun etter avtale</strong>
+              <span>Vennlige dueller og tull er gøy, men la folk som bare vil bygge få være i fred.</span>
+            </li>
+            <li>
+              <strong>Ingen hacks eller jukse-mods</strong>
+              <span>Ingen x-ray, fly-hacks eller eksterne jukse-klienter – hold det rettferdig for alle.</span>
+            </li>
+            <li>
+              <strong>Respekter andres område</strong>
+              <span>Spør før du bygger kloss inntil naboen, og rydd opp etter eventuelle creeper-hull.</span>
+            </li>
+          </ul>
+        </article>
+
+        <article class="glass-card info-panel">
+          <div class="panel-header">
+            <span class="panel-badge badge-ice">Feilsøking</span>
+            <h3>Kjappe tips hvis noe lugger</h3>
+          </div>
+          <ul class="clean-list tips-list">
+            <li>
+              <strong>Lav FPS / lagger det?</strong>
+              <span>Trykk <kbd class="kbd-inline">K</kbd> i spillet for å skru av shaders, eller senk <em>Distant Horizons</em> / <em>Render Distance</em> under Video Settings.</span>
+            </li>
+            <li>
+              <strong>Gi Minecraft nok RAM (anbefales!)</strong>
+              <span>I Modrinth App: klikk på <em>Drita Jule SMP</em> → tannhjulet (Settings) → <em>Java and memory</em> → sett til <strong>4–6 GB</strong> (4096–6144 MB).</span>
+            </li>
+            <li>
+              <strong>Ingen lyd i Voice Chat?</strong>
+              <span>Trykk <kbd class="kbd-inline">V</kbd> inne i spillet for å velge riktig mikrofon og høyttaler, og sjekk at du ikke er mutet.</span>
+            </li>
+            <li>
+              <strong>Døde langt hjemmefra?</strong>
+              <span>Ingen krise! Tingene dine ligger trygt i en gravstein der du døde (se koordinatene i chatten).</span>
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="/assets/icon.png" alt="" class="footer-icon" aria-hidden="true" />
+        <span><strong>Drita Jule SMP</strong> • <span data-ip-display>__SERVER_ADDRESS__</span></span>
+      </div>
+      <p class="footer-note">God jul og god bygging! 🎄❄️ Laget for vennegjengen.</p>
+    </div>
+  </footer>
+
+  <!-- Toast-varsel for kopiering -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span class="toast-check" aria-hidden="true">✓</span>
+    <span id="toast-message">Kopiert til utklippstavlen!</span>
+  </div>
+
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>

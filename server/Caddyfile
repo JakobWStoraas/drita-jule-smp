@@ -1,0 +1,10 @@
+# ============================================================================
+# Caddy Reverse Proxy for Drita Jule SMP Nettside
+# - Når SITE_DOMAIN=mc.drita.no i server/.env: automatisk Let's Encrypt HTTPS!
+# - Når SITE_DOMAIN=:80 (standard uten domene): vanlig HTTP rett på server-IP.
+# ============================================================================
+
+{$SITE_DOMAIN::80} {
+	encode zstd gzip
+	reverse_proxy web:8080
+}

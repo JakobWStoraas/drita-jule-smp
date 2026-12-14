@@ -73,3 +73,41 @@ services:
     volumes:
       - ./data:/data:ro
       - ./backups:/backups
+
+  web:
+    image: python:3.12-alpine
+    container_name: drita-jule-web
+    restart: unless-stopped
+    command: ["python", "-u", "/app/server.py"]
+    environment:
+      PORT: "8080"
+      SERVER_ADDRESS: "${SERVER_ADDRESS:-mc.drita.no}"
+      SITE_URL: "${SITE_URL:-}"
+      MC_HOST: "mc"
+      MC_PORT: "25565"
+      MODPACKS_DIR: "/modpacks"
+      TZ: "Europe/Oslo"
+    volumes:
+      - ../web:/app:ro
+      - ../dist:/modpacks:ro
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: drita-jule-caddy
+    restart: unless-stopped
+    depends_on:
+      - web
+    ports:
+      - "80:80/tcp"
+      - "443:443/tcp"
+      - "443:443/udp"
+    environment:
+      SITE_DOMAIN: "${SITE_DOMAIN:-:80}"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:
