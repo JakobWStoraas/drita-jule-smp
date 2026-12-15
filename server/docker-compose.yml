@@ -38,6 +38,7 @@ services:
       SPAWN_PROTECTION: "0"
       ALLOW_FLIGHT: "true"
       ONLINE_MODE: "true"
+      PAUSE_WHEN_EMPTY_SECONDS: "0"
 
       # --- Whitelist & Admin (Whitelist AV - beskyttet med Ledger & Claims) ---
       OVERRIDE_SERVER_PROPERTIES: "true"
