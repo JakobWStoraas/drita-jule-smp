@@ -1,0 +1,34 @@
+{
+  "style_name": "Nisse & Polkagris",
+  "update_tick_time": 10,
+  "list_header": {
+    "change_rate": 3,
+    "values": [
+      [
+        "",
+        "<color:#ff4d5a>■</color><color:#ffffff>■</color><color:#ff4d5a>■</color><color:#ffffff>■</color><color:#ff4d5a>■</color>  <color:#ffd166>★</color> <gr:#ff4d5a:#ffd166:#ffffff><bold>DRITA JULE SMP</bold></gr> <color:#ffd166>★</color>  <color:#ff4d5a>■</color><color:#ffffff>■</color><color:#ff4d5a>■</color><color:#ffffff>■</color><color:#ff4d5a>■</color>",
+        "<color:#ffd166>🎄</color> <color:#ff9aa2>Spillere pålogget:</color> <color:#ffffff><bold>%server:online%</bold></color><color:#ff9aa2>/%server:max_players%</color> <color:#ffd166>🎄</color>",
+        ""
+      ],
+      [
+        "",
+        "<color:#ffffff>■</color><color:#ff4d5a>■</color><color:#ffffff>■</color><color:#ff4d5a>■</color><color:#ffffff>■</color>  <color:#ffd166>★</color> <gr:#ffffff:#ffd166:#ff4d5a><bold>DRITA JULE SMP</bold></gr> <color:#ffd166>★</color>  <color:#ffffff>■</color><color:#ff4d5a>■</color><color:#ffffff>■</color><color:#ff4d5a>■</color><color:#ffffff>■</color>",
+        "<color:#ffd166>🎄</color> <color:#ff9aa2>Spillere pålogget:</color> <color:#ffffff><bold>%server:online%</bold></color><color:#ff9aa2>/%server:max_players%</color> <color:#ffd166>🎄</color>",
+        ""
+      ]
+    ]
+  },
+  "list_footer": {
+    "change_rate": 12,
+    "values": [
+      [
+        "",
+        "<color:#7a2e38><strikethrough>                              </strikethrough></color>",
+        "<color:#ff9aa2>TPS:</color> %server:tps_colored% <color:#7a2e38>|</color> <color:#ff9aa2>Ping:</color> <color:#ffd166>%player:ping%ms</color> <color:#7a2e38>|</color> <color:#ff9aa2>HP:</color> <color:#ff4d5a>%player:health%♥</color>",
+        "<color:#ffd166>Ho ho ho!</color> <color:#ffffff>mc.drita.no</color> <color:#7a2e38>•</color> <color:#ff9aa2>mc.drita.no/map</color>",
+        ""
+      ]
+    ]
+  },
+  "hidden_in_commands": false
+}

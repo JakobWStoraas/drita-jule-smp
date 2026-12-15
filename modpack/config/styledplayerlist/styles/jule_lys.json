@@ -1,0 +1,57 @@
+{
+  "style_name": "Julelys",
+  "update_tick_time": 10,
+  "list_header": {
+    "change_rate": 2,
+    "values": [
+      [
+        "",
+        "<color:#ffd166>✦</color> <color:#ff4d5a>●</color> <color:#2ee59d>●</color> <color:#67d3ff>●</color> <color:#ffd166>●</color> <color:#ff4d5a>●</color> <color:#2ee59d>●</color> <color:#67d3ff>●</color> <color:#ffd166>✦</color>",
+        "<color:#7be7ff>❄</color> <gr:#7be7ff:#ffffff:#ffd166><bold>DRITA JULE SMP</bold></gr> <color:#7be7ff>❄</color>",
+        "<color:#3b5170><strikethrough>       </strikethrough></color> <color:#ff6b78>[</color> <color:#ffffff><bold>%server:online%</bold></color><color:#7b93b5>/</color><color:#b8d4f5>%server:max_players%</color> <color:#ff6b78>]</color> <color:#3b5170><strikethrough>       </strikethrough></color>",
+        ""
+      ],
+      [
+        "",
+        "<color:#67d3ff>✦</color> <color:#ffd166>●</color> <color:#ff4d5a>●</color> <color:#2ee59d>●</color> <color:#67d3ff>●</color> <color:#ffd166>●</color> <color:#ff4d5a>●</color> <color:#2ee59d>●</color> <color:#67d3ff>✦</color>",
+        "<color:#ffffff>❄</color> <gr:#ffffff:#7be7ff:#ffd166><bold>DRITA JULE SMP</bold></gr> <color:#ffffff>❄</color>",
+        "<color:#3b5170><strikethrough>       </strikethrough></color> <color:#ff6b78>[</color> <color:#ffffff><bold>%server:online%</bold></color><color:#7b93b5>/</color><color:#b8d4f5>%server:max_players%</color> <color:#ff6b78>]</color> <color:#3b5170><strikethrough>       </strikethrough></color>",
+        ""
+      ],
+      [
+        "",
+        "<color:#2ee59d>✦</color> <color:#67d3ff>●</color> <color:#ffd166>●</color> <color:#ff4d5a>●</color> <color:#2ee59d>●</color> <color:#67d3ff>●</color> <color:#ffd166>●</color> <color:#ff4d5a>●</color> <color:#2ee59d>✦</color>",
+        "<color:#7be7ff>❄</color> <gr:#ffd166:#ffffff:#7be7ff><bold>DRITA JULE SMP</bold></gr> <color:#7be7ff>❄</color>",
+        "<color:#3b5170><strikethrough>       </strikethrough></color> <color:#ff6b78>[</color> <color:#ffffff><bold>%server:online%</bold></color><color:#7b93b5>/</color><color:#b8d4f5>%server:max_players%</color> <color:#ff6b78>]</color> <color:#3b5170><strikethrough>       </strikethrough></color>",
+        ""
+      ],
+      [
+        "",
+        "<color:#ff4d5a>✦</color> <color:#2ee59d>●</color> <color:#67d3ff>●</color> <color:#ffd166>●</color> <color:#ff4d5a>●</color> <color:#2ee59d>●</color> <color:#67d3ff>●</color> <color:#ffd166>●</color> <color:#ff4d5a>✦</color>",
+        "<color:#ffffff>❄</color> <gr:#7be7ff:#ffd166:#ffffff><bold>DRITA JULE SMP</bold></gr> <color:#ffffff>❄</color>",
+        "<color:#3b5170><strikethrough>       </strikethrough></color> <color:#ff6b78>[</color> <color:#ffffff><bold>%server:online%</bold></color><color:#7b93b5>/</color><color:#b8d4f5>%server:max_players%</color> <color:#ff6b78>]</color> <color:#3b5170><strikethrough>       </strikethrough></color>",
+        ""
+      ]
+    ]
+  },
+  "list_footer": {
+    "change_rate": 10,
+    "values": [
+      [
+        "",
+        "<color:#3b5170><strikethrough>                              </strikethrough></color>",
+        "<color:#9ab4d4>TPS:</color> %server:tps_colored% <color:#3b5170>|</color> <color:#9ab4d4>Ping:</color> <color:#ffd166>%player:ping%ms</color>",
+        "<color:#7be7ff>mc.drita.no</color> <color:#3b5170>•</color> <color:#9ab4d4>3D-kart:</color> <color:#ffd166>mc.drita.no/map</color>",
+        ""
+      ],
+      [
+        "",
+        "<color:#3b5170><strikethrough>                              </strikethrough></color>",
+        "<color:#9ab4d4>Tid:</color> <color:#ffffff>%world:time%</color> <color:#3b5170>|</color> <color:#9ab4d4>Spilletid:</color> <color:#ffd166>%player:playtime%</color>",
+        "<color:#9ab4d4>Bytt design med</color> <color:#7be7ff>/spl switch</color> <color:#3b5170>•</color> <color:#2ee59d>God jul! 🎄</color>",
+        ""
+      ]
+    ]
+  },
+  "hidden_in_commands": false
+}

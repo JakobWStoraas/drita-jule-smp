@@ -1,0 +1,38 @@
+{
+  "style_name": "Snøfall",
+  "update_tick_time": 8,
+  "list_header": {
+    "change_rate": 2,
+    "values": [
+      [
+        "",
+        "<color:#6fa8dc>❄</color>   <color:#ffffff>·</color>   <color:#a4d8ff>✦</color>   <color:#ffffff>·</color>   <color:#6fa8dc>❄</color>   <color:#ffffff>·</color>   <color:#a4d8ff>✦</color>",
+        "<gr:#ffffff:#a4d8ff:#e8f6ff><bold>D R I T A   J U L E   S M P</bold></gr>",
+        "<color:#4c6a88><strikethrough>       </strikethrough></color> <color:#d4eeff>%server:online% / %server:max_players%</color> <color:#4c6a88><strikethrough>       </strikethrough></color>",
+        ""
+      ],
+      [
+        "",
+        "  <color:#ffffff>·</color>   <color:#a4d8ff>✦</color>   <color:#ffffff>·</color>   <color:#6fa8dc>❄</color>   <color:#ffffff>·</color>   <color:#a4d8ff>✦</color>   <color:#ffffff>·</color>",
+        "<gr:#a4d8ff:#ffffff:#a4d8ff><bold>D R I T A   J U L E   S M P</bold></gr>",
+        "<color:#4c6a88><strikethrough>       </strikethrough></color> <color:#d4eeff>%server:online% / %server:max_players%</color> <color:#4c6a88><strikethrough>       </strikethrough></color>",
+        ""
+      ],
+      [
+        "",
+        "<color:#a4d8ff>✦</color>   <color:#ffffff>·</color>   <color:#6fa8dc>❄</color>   <color:#ffffff>·</color>   <color:#a4d8ff>✦</color>   <color:#ffffff>·</color>   <color:#6fa8dc>❄</color>",
+        "<gr:#e8f6ff:#a4d8ff:#ffffff><bold>D R I T A   J U L E   S M P</bold></gr>",
+        "<color:#4c6a88><strikethrough>       </strikethrough></color> <color:#d4eeff>%server:online% / %server:max_players%</color> <color:#4c6a88><strikethrough>       </strikethrough></color>",
+        ""
+      ]
+    ]
+  },
+  "list_footer": [
+    "",
+    "<color:#4c6a88><strikethrough>                              </strikethrough></color>",
+    "<color:#a4d8ff>TPS:</color> %server:tps_colored% <color:#4c6a88>·</color> <color:#a4d8ff>Ping:</color> <color:#ffffff>%player:ping%ms</color> <color:#4c6a88>·</color> <color:#a4d8ff>Tid:</color> <color:#ffffff>%world:time%</color>",
+    "<color:#d4eeff>mc.drita.no</color> <color:#4c6a88>·</color> <color:#6fa8dc>mc.drita.no/map</color>",
+    ""
+  ],
+  "hidden_in_commands": false
+}

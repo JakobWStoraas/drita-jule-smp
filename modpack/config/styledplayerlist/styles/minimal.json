@@ -1,0 +1,16 @@
+{
+  "style_name": "Minimal",
+  "update_tick_time": 20,
+  "list_header": [
+    "",
+    "<color:#7be7ff>❄</color> <bold><color:#ffffff>DRITA JULE SMP</color></bold> <color:#7be7ff>❄</color>",
+    "<gray>%server:online%/%server:max_players% pålogget</gray>",
+    ""
+  ],
+  "list_footer": [
+    "",
+    "<gray>TPS:</gray> %server:tps_colored% <dark_gray>|</dark_gray> <gray>Ping:</gray> <white>%player:ping%ms</white> <dark_gray>|</dark_gray> <color:#7be7ff>mc.drita.no</color>",
+    ""
+  ],
+  "hidden_in_commands": false
+}

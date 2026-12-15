@@ -69,6 +69,30 @@ file = "config/sodium-shadowy-path-blocks-options.json"
 hash = "4773ede8076bdbcfb6b8ea3de058a56120aa7438ee6b25de297c10aa8f5ce393"
 
 [[files]]
+file = "config/styledplayerlist/config.json"
+hash = "56a220920035fa5a12c6ebee47918ef45b621cf33349b160aac85a62d3f4ae71"
+
+[[files]]
+file = "config/styledplayerlist/styles/jule_lys.json"
+hash = "a295c5014408323adfe356f96332363b5361ace16bcf520b81f2bde228737023"
+
+[[files]]
+file = "config/styledplayerlist/styles/minimal.json"
+hash = "67010bf4ebe8136ded892e0d38ac20cecabec3eef337fda798d1ef25bb18f565"
+
+[[files]]
+file = "config/styledplayerlist/styles/nisse.json"
+hash = "bf268e445e1ed0190def4b4328af2b96474675ebdf9be2122fecf27570a11bd9"
+
+[[files]]
+file = "config/styledplayerlist/styles/nordlys.json"
+hash = "70630c3a3e9e361951bac02fa55c56457cbd4a8b6c315d2725912e81a4751925"
+
+[[files]]
+file = "config/styledplayerlist/styles/snofall.json"
+hash = "f21dde583b0b42880c1540b6d8689c93bce27e32b3afe91412d5f5499979bda5"
+
+[[files]]
 file = "config/veinminer.json"
 hash = "de63ef09825ed3607aefbcd64f48d4814d5336f7934bc008f4906b0cfd95a26a"
 

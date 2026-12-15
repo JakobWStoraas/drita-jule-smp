@@ -1,0 +1,47 @@
+{
+  "style_name": "Nordlys",
+  "update_tick_time": 6,
+  "list_header": {
+    "change_rate": 2,
+    "values": [
+      [
+        "",
+        "<gr:#2ee59d:#4be1ff:#a855f7><bold>✦  DRITA JULE SMP  ✦</bold></gr>",
+        "<color:#4b6a8a><strikethrough>        </strikethrough></color> <color:#67d3ff>❄ %server:online%/%server:max_players% spillere ❄</color> <color:#4b6a8a><strikethrough>        </strikethrough></color>",
+        ""
+      ],
+      [
+        "",
+        "<gr:#4be1ff:#a855f7:#2ee59d><bold>✦  DRITA JULE SMP  ✦</bold></gr>",
+        "<color:#4b6a8a><strikethrough>        </strikethrough></color> <color:#2ee59d>❄ %server:online%/%server:max_players% spillere ❄</color> <color:#4b6a8a><strikethrough>        </strikethrough></color>",
+        ""
+      ],
+      [
+        "",
+        "<gr:#a855f7:#2ee59d:#4be1ff><bold>✦  DRITA JULE SMP  ✦</bold></gr>",
+        "<color:#4b6a8a><strikethrough>        </strikethrough></color> <color:#c084fc>❄ %server:online%/%server:max_players% spillere ❄</color> <color:#4b6a8a><strikethrough>        </strikethrough></color>",
+        ""
+      ]
+    ]
+  },
+  "list_footer": {
+    "change_rate": 16,
+    "values": [
+      [
+        "",
+        "<gr:#2ee59d:#4be1ff:#a855f7><strikethrough>                              </strikethrough></gr>",
+        "<color:#9ab4d4>TPS:</color> %server:tps_colored% <color:#4b6a8a>│</color> <color:#9ab4d4>Ping:</color> <color:#4be1ff>%player:ping%ms</color> <color:#4b6a8a>│</color> <color:#9ab4d4>Tid:</color> <color:#ffffff>%world:time%</color>",
+        "<color:#67d3ff>mc.drita.no</color> <color:#4b6a8a>·</color> <color:#2ee59d>mc.drita.no/map</color>",
+        ""
+      ],
+      [
+        "",
+        "<gr:#2ee59d:#4be1ff:#a855f7><strikethrough>                              </strikethrough></gr>",
+        "<color:#9ab4d4>Verden:</color> <color:#2ee59d>%world:name%</color> <color:#4b6a8a>│</color> <color:#9ab4d4>Spilletid:</color> <color:#c084fc>%player:playtime%</color>",
+        "<color:#67d3ff>mc.drita.no</color> <color:#4b6a8a>·</color> <color:#9ab4d4>Bytt stil:</color> <color:#4be1ff>/spl switch</color>",
+        ""
+      ]
+    ]
+  },
+  "hidden_in_commands": false
+}
