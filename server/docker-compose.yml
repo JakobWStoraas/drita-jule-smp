@@ -66,6 +66,7 @@ services:
       BACKUP_INTERVAL: "24h"
       INITIAL_DELAY: "10m"
       PRUNE_BACKUPS_DAYS: "7"
+      EXCLUDES: "*.jar,cache,logs,bluemap"
       RCON_HOST: "mc"
       RCON_PORT: "25575"
       RCON_PASSWORD: "${RCON_PASSWORD:-dritajulesmp2026}"
