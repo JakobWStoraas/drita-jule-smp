@@ -272,6 +272,81 @@ print(json.dumps({'ok': True, 'players': players}))
         return {"ok": False, "error": str(exc), "players": []}
 
 
+def build_motd_mcfunction(cfg: dict) -> str:
+    if not cfg.get("enabled", True):
+        return "# Join-MOTD er deaktivert\n"
+    title = str(cfg.get("title", "Velkommen til Drita Jule SMP!")).strip()
+    lines = [str(ln).strip() for ln in cfg.get("lines", []) if str(ln).strip()]
+    cmds = [
+        'tellraw @s ""',
+        'tellraw @s [{"text":"❄ ","color":"aqua"},{"text":"━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━","color":"dark_aqua","strikethrough":true},{"text":" ❄","color":"aqua"}]',
+        'tellraw @s ' + json.dumps([
+            {"text": "  🎄 ", "color": "green"},
+            {"text": title, "color": "gold", "bold": True},
+        ], ensure_ascii=False),
+        'tellraw @s ""',
+    ]
+    for ln in lines:
+        cmds.append('tellraw @s ' + json.dumps([
+            {"text": "  • ", "color": "aqua"},
+            {"text": ln, "color": "white"},
+        ], ensure_ascii=False))
+    cmds.extend([
+        'tellraw @s ""',
+        'tellraw @s [{"text":"❄ ","color":"aqua"},{"text":"━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━","color":"dark_aqua","strikethrough":true},{"text":" ❄","color":"aqua"}]',
+        'tellraw @s ""',
+    ])
+    return "\n".join(cmds) + "\n"
+
+
+def get_join_motd() -> dict:
+    res = run_ssh("cat ~/drita-jule-smp/server/data/config/drita-motd.json 2>/dev/null || echo '{}'", timeout=12)
+    try:
+        data = json.loads(res["stdout"] or "{}")
+    except Exception:
+        data = {}
+    return {
+        "ok": True,
+        "enabled": bool(data.get("enabled", True)),
+        "title": data.get("title", "Velkommen til Drita Jule SMP!"),
+        "lines": data.get("lines", []),
+    }
+
+
+def save_join_motd(cfg: dict) -> dict:
+    clean_cfg = {
+        "enabled": bool(cfg.get("enabled", True)),
+        "title": str(cfg.get("title", "Velkommen til Drita Jule SMP!")).strip(),
+        "lines": [str(ln).strip() for ln in cfg.get("lines", []) if str(ln).strip()],
+    }
+    show_fn = build_motd_mcfunction(clean_cfg)
+    py_remote = (
+        "import json\n"
+        "from pathlib import Path\n"
+        "base = Path('/home/ubuntu/drita-jule-smp/server/data')\n"
+        f"(base / 'config' / 'drita-motd.json').write_text({json.dumps(json.dumps(clean_cfg, indent=2, ensure_ascii=False), ensure_ascii=False)}, encoding='utf-8')\n"
+        "dp = base / 'world' / 'datapacks' / 'drita_motd'\n"
+        "(dp / 'data' / 'minecraft' / 'tags' / 'function').mkdir(parents=True, exist_ok=True)\n"
+        "(dp / 'data' / 'drita_motd' / 'function').mkdir(parents=True, exist_ok=True)\n"
+        "(dp / 'pack.mcmeta').write_text(json.dumps({'pack': {'description': 'Drita Jule SMP - Velkomstmelding ved innlogging', 'pack_format': 101, 'min_format': [82, 0], 'max_format': [120, 0]}}, indent=2, ensure_ascii=False), encoding='utf-8')\n"
+        "(dp / 'data' / 'minecraft' / 'tags' / 'function' / 'load.json').write_text(json.dumps({'values': ['drita_motd:load']}, indent=2), encoding='utf-8')\n"
+        "(dp / 'data' / 'minecraft' / 'tags' / 'function' / 'tick.json').write_text(json.dumps({'values': ['drita_motd:tick']}, indent=2), encoding='utf-8')\n"
+        "(dp / 'data' / 'drita_motd' / 'function' / 'load.mcfunction').write_text('scoreboard objectives add drita_leave minecraft.custom:minecraft.leave_game\\nscoreboard objectives add drita_motd_delay dummy\\n', encoding='utf-8')\n"
+        "(dp / 'data' / 'drita_motd' / 'function' / 'tick.mcfunction').write_text('execute as @a[tag=!drita_motd_seen] run function drita_motd:queue_join\\nexecute as @a[scores={drita_leave=1..}] run function drita_motd:queue_join\\nexecute as @a[scores={drita_motd_delay=1..}] run scoreboard players remove @s drita_motd_delay 1\\nexecute as @a[scores={drita_motd_delay=0}] run function drita_motd:deliver\\n', encoding='utf-8')\n"
+        "(dp / 'data' / 'drita_motd' / 'function' / 'queue_join.mcfunction').write_text('tag @s add drita_motd_seen\\nscoreboard players set @s drita_leave 0\\nscoreboard players set @s drita_motd_delay 30\\n', encoding='utf-8')\n"
+        "(dp / 'data' / 'drita_motd' / 'function' / 'deliver.mcfunction').write_text('scoreboard players reset @s drita_motd_delay\\nfunction drita_motd:show\\n', encoding='utf-8')\n"
+        f"(dp / 'data' / 'drita_motd' / 'function' / 'show.mcfunction').write_text({json.dumps(show_fn, ensure_ascii=False)}, encoding='utf-8')\n"
+    )
+    b64 = base64.b64encode(py_remote.encode("utf-8")).decode("ascii")
+    remote = (
+        f"echo {b64} | base64 -d | sudo python3 && "
+        "sudo chown -R 1000:1000 ~/drita-jule-smp/server/data/world/datapacks/drita_motd ~/drita-jule-smp/server/data/config/drita-motd.json && "
+        "sudo docker exec drita-jule-smp rcon-cli 'reload'"
+    )
+    res = run_ssh(remote, timeout=25)
+    return {"ok": res["ok"], "stdout": res["stdout"] or "Lagret og lastet inn på nytt!", "stderr": res["stderr"]}
+
+
 def open_local_ssh_terminal() -> dict:
     ssh_cmd = f'ssh -i "{CFG["key_path"]}" {CFG["user"]}@{CFG["host"]}'
     try:
@@ -506,6 +581,23 @@ HTML_PAGE = r"""<!DOCTYPE html>
         <input type="text" id="rcon-input" placeholder="Kommando, f.eks: ledger status" onkeydown="handleRconKey(event)" />
         <button class="btn btn-ice" onclick="submitRconInput()">Kjør</button>
       </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:18px;">
+    <h2>
+      <span>📢 Velkomstmelding ved innlogging (Join-MOTD)</span>
+      <label style="font-size:12px; color:var(--muted); text-transform:none; letter-spacing:0; display:flex; align-items:center; gap:6px; cursor:pointer;">
+        <input type="checkbox" id="motd-enabled" checked /> Aktiv ved innlogging
+      </label>
+    </h2>
+    <div class="input-row">
+      <input type="text" id="motd-title" placeholder="Overskrift, f.eks: Velkommen til Drita Jule SMP!" />
+    </div>
+    <textarea id="motd-lines" rows="4" style="width:100%; background:rgba(0,0,0,0.35); border:1px solid var(--border); color:var(--text); padding:10px 12px; border-radius:10px; font-size:13px; font-family:inherit; resize:vertical; margin-bottom:10px;" placeholder="Én melding per linje..."></textarea>
+    <div class="btn-group" style="margin-bottom:0;">
+      <button class="btn btn-green" onclick="saveMotd()">💾 Lagre &amp; Aktiver (uten restart)</button>
+      <button class="btn btn-gold" onclick="sendRcon('execute as @a run function drita_motd:show')">📣 Send til alle pålogget nå</button>
     </div>
   </div>
 
@@ -773,9 +865,30 @@ async function refreshPlayers() {
   } catch (e) {}
 }
 
+async function refreshMotd() {
+  try {
+    const d = await (await fetch("/api/motd")).json();
+    if (!d.ok) return;
+    document.getElementById("motd-enabled").checked = !!d.enabled;
+    document.getElementById("motd-title").value = d.title || "";
+    document.getElementById("motd-lines").value = (d.lines || []).join("\n");
+  } catch (e) {}
+}
+
+async function saveMotd() {
+  const enabled = document.getElementById("motd-enabled").checked;
+  const title = document.getElementById("motd-title").value.trim();
+  const lines = document.getElementById("motd-lines").value.split("\n").map(s => s.trim()).filter(Boolean);
+  showToast("Lagrer Join-MOTD og kjører /reload...");
+  const res = await apiPost("/api/motd", { enabled, title, lines });
+  appendConsole("JOIN-MOTD", (res.stdout || res.stderr || "OK"), !res.ok);
+  showToast(res.ok ? "Join-MOTD lagret og aktivert!" : "Feil ved lagring av MOTD");
+}
+
 function refreshAll() {
   refreshOverview();
   refreshPlayers();
+  refreshMotd();
   refreshLogs();
 }
 
@@ -827,6 +940,8 @@ class AdminHandler(BaseHTTPRequestHandler):
             self._send_json(get_overview())
         elif parsed.path == "/api/players":
             self._send_json(get_player_history())
+        elif parsed.path == "/api/motd":
+            self._send_json(get_join_motd())
         elif parsed.path == "/api/logs":
             qs = parse_qs(parsed.query)
             container = qs.get("container", ["drita-jule-smp"])[0]
@@ -846,6 +961,8 @@ class AdminHandler(BaseHTTPRequestHandler):
         if parsed.path == "/api/rcon":
             cmd = str(body.get("command", ""))
             self._send_json(run_rcon(cmd))
+        elif parsed.path == "/api/motd":
+            self._send_json(save_join_motd(body))
         elif parsed.path == "/api/ssh-terminal":
             self._send_json(open_local_ssh_terminal())
         elif parsed.path == "/api/action":
