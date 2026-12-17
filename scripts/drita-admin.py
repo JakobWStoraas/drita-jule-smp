@@ -4,6 +4,7 @@ Drita Jule SMP - Lokalt Admin Dashboard (kjører kun på 127.0.0.1)
 Styrer Minecraft-serveren, backups, Chunky, BlueMap, spark og RCON over din lokale SSH-nøkkel.
 Ingen eksterne Python-pakker kreves.
 """
+import base64
 import json
 import os
 import re
@@ -200,6 +201,75 @@ def get_overview() -> dict:
         "uptime": " ".join(sections.get("UPTIME", [])).strip() or "-",
         "players": mc_players,
     }
+
+
+def get_player_history() -> dict:
+    py_remote = """
+import json
+from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
+from pathlib import Path
+
+base = Path('/home/ubuntu/drita-jule-smp/server/data')
+uc_path = base / 'usercache.json'
+names_by_uuid = {}
+if uc_path.exists():
+    for entry in json.loads(uc_path.read_text(encoding='utf-8')):
+        names_by_uuid[entry['uuid'].lower()] = entry['name']
+
+stats_dir = base / 'world' / 'players' / 'stats'
+if not stats_dir.exists():
+    stats_dir = base / 'world' / 'stats'
+
+tz = ZoneInfo('Europe/Oslo')
+players = []
+seen = set()
+if stats_dir.exists():
+    for sf in stats_dir.glob('*.json'):
+        uuid = sf.stem.lower()
+        seen.add(uuid)
+        name = names_by_uuid.get(uuid, uuid[:8])
+        d = json.loads(sf.read_text(encoding='utf-8')).get('stats', {})
+        custom = d.get('minecraft:custom', {})
+        ticks = custom.get('minecraft:play_time', custom.get('minecraft:play_one_minute', 0))
+        mins = int(ticks / 20.0 / 60.0)
+        deaths = int(custom.get('minecraft:deaths', 0))
+        mob_kills = int(custom.get('minecraft:mob_kills', 0))
+        mtime = sf.stat().st_mtime
+        last_seen = datetime.fromtimestamp(mtime, tz=timezone.utc).astimezone(tz).strftime('%d.%m.%Y %H:%M')
+        players.append({
+            'name': name,
+            'uuid': uuid,
+            'minutes': mins,
+            'deaths': deaths,
+            'mob_kills': mob_kills,
+            'last_seen': last_seen,
+            'mtime': mtime,
+        })
+
+for uuid, name in names_by_uuid.items():
+    if uuid not in seen:
+        players.append({
+            'name': name,
+            'uuid': uuid,
+            'minutes': 0,
+            'deaths': 0,
+            'mob_kills': 0,
+            'last_seen': '-',
+            'mtime': 0,
+        })
+
+players.sort(key=lambda x: (x['minutes'], x['mtime']), reverse=True)
+print(json.dumps({'ok': True, 'players': players}))
+"""
+    b64 = base64.b64encode(py_remote.encode("utf-8")).decode("ascii")
+    res = run_ssh(f"echo {b64} | base64 -d | python3", timeout=15)
+    if not res["ok"] or not res["stdout"]:
+        return {"ok": False, "error": res["stderr"] or "Kunne ikke lese spillerhistorikk", "players": []}
+    try:
+        return json.loads(res["stdout"])
+    except Exception as exc:
+        return {"ok": False, "error": str(exc), "players": []}
 
 
 def open_local_ssh_terminal() -> dict:
@@ -439,6 +509,14 @@ HTML_PAGE = r"""<!DOCTYPE html>
     </div>
   </div>
 
+  <div class="card" style="margin-bottom:18px;">
+    <h2>
+      <span>Spillere som har spilt (Historikk &amp; Spilletid)</span>
+      <button class="btn" style="padding:5px 10px; font-size:12px;" onclick="refreshPlayers()">🔄 Oppdater spillere</button>
+    </h2>
+    <div id="player-history-box" style="overflow-x:auto;">Laster spillerhistorikk...</div>
+  </div>
+
   <div class="card">
     <h2>
       <span>Live Server-logg</span>
@@ -512,6 +590,7 @@ async function refreshOverview() {
     document.getElementById("link-map").href = baseUrl + "/map/";
 
     document.getElementById("stat-players").textContent = `${d.players.online} / ${d.players.max}`;
+    latestOnlineNames = d.players.names || [];
     const pList = document.getElementById("stat-player-list");
     if (d.players.names.length) {
       pList.innerHTML = d.players.names.map(n => `<span class="player-chip" onclick="selectPlayer('${n.replace(/'/g, '')}')">${n}</span>`).join("");
@@ -650,8 +729,53 @@ async function openSsh() {
   showToast(res.stdout || res.stderr || "Åpnet SSH");
 }
 
+let latestOnlineNames = [];
+
+async function refreshPlayers() {
+  try {
+    const d = await (await fetch("/api/players")).json();
+    const box = document.getElementById("player-history-box");
+    if (!d.ok || !d.players.length) {
+      box.innerHTML = `<div class="stat-sub">${d.error || "Ingen spillere registrert ennå."}</div>`;
+      return;
+    }
+    const rows = d.players.map(p => {
+      const h = Math.floor(p.minutes / 60);
+      const m = p.minutes % 60;
+      const timeStr = h > 0 ? `${h}t ${String(m).padStart(2, "0")}m` : `${m}m`;
+      const isOnline = latestOnlineNames.includes(p.name);
+      const badge = isOnline
+        ? `<span class="dot up"></span><span style="color:var(--green);font-weight:700;">Online</span>`
+        : `<span class="dot" style="background:#536a87;"></span><span style="color:var(--muted);">Offline</span>`;
+      const safeName = p.name.replace(/'/g, "");
+      return `<tr style="border-top:1px solid rgba(148,197,255,0.1); cursor:pointer;" onclick="selectPlayer('${safeName}')">
+        <td style="padding:8px 10px; font-weight:700;">${p.name}</td>
+        <td style="padding:8px 10px;">${badge}</td>
+        <td style="padding:8px 10px; color:var(--ice); font-weight:600;">${timeStr}</td>
+        <td style="padding:8px 10px;">${p.mob_kills}</td>
+        <td style="padding:8px 10px;">${p.deaths}</td>
+        <td style="padding:8px 10px; color:var(--muted);">${p.last_seen}</td>
+      </tr>`;
+    }).join("");
+    box.innerHTML = `<table style="width:100%; border-collapse:collapse; font-size:13px; text-align:left;">
+      <thead>
+        <tr style="color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:0.6px;">
+          <th style="padding:6px 10px;">Spiller (klikk for å velge)</th>
+          <th style="padding:6px 10px;">Status</th>
+          <th style="padding:6px 10px;">Spilletid</th>
+          <th style="padding:6px 10px;">Mobs drept</th>
+          <th style="padding:6px 10px;">Dødsfall</th>
+          <th style="padding:6px 10px;">Sist aktiv</th>
+        </tr>
+      </thead>
+      <tbody>${rows}</tbody>
+    </table>`;
+  } catch (e) {}
+}
+
 function refreshAll() {
   refreshOverview();
+  refreshPlayers();
   refreshLogs();
 }
 
@@ -701,6 +825,8 @@ class AdminHandler(BaseHTTPRequestHandler):
             self.wfile.write(raw)
         elif parsed.path == "/api/overview":
             self._send_json(get_overview())
+        elif parsed.path == "/api/players":
+            self._send_json(get_player_history())
         elif parsed.path == "/api/logs":
             qs = parse_qs(parsed.query)
             container = qs.get("container", ["drita-jule-smp"])[0]
