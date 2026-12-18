@@ -98,7 +98,7 @@ hash = "de63ef09825ed3607aefbcd64f48d4814d5336f7934bc008f4906b0cfd95a26a"
 
 [[files]]
 file = "config/waystones-common.toml"
-hash = "f0c22528c9fc10f457ac852f6afa3caf5f154c0701d6b295781f172c0f0171dd"
+hash = "687b819a8460e02ef774d4eeb8a1f21d3c7c72bdfb5ab8f557f1db1e07cac855"
 
 [[files]]
 file = "icon.png"
